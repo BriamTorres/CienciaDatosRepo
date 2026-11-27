@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clase 03: Bases de Datos Relacionales y SQL — Briam Stiven Torres</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #2bb8c9;
+      --brand-ink: #148a99;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-soft: #64748b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 24px -10px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(at 50% 0%, rgba(43, 184, 201, 0.06) 0px, transparent 55%);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2.25rem 1.5rem 3.5rem;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 2.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink);
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 0 var(--border);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.2s ease;
+    }
+
+    .back-link:hover {
+      border-color: var(--brand);
+      box-shadow: 0 3px 0 var(--brand);
+      transform: translateY(-1px);
+    }
+
+    .back-link:active {
+      transform: translateY(2px);
+      box-shadow: 0 0 0 var(--border);
+    }
+
+    .brand-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-ink);
+    }
+
+    header {
+      margin-bottom: 2.5rem;
+    }
+
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-ink);
+      border-left: 2px solid var(--brand);
+      padding-left: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      margin-bottom: 0.65rem;
+    }
+
+    .lead {
+      font-size: 1.03rem;
+      color: var(--ink-muted);
+      max-width: 760px;
+    }
+
+    /* GRID DE 9 CONCEPTOS */
+    .concepts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .concept-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 4px 0 var(--border), var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.2s ease;
+    }
+
+    .concept-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand);
+      box-shadow: 0 6px 0 var(--brand), var(--shadow-md);
+    }
+
+    .concept-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--brand-ink);
+    }
+
+    .concept-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .concept-desc {
+      font-size: 0.87rem;
+      color: var(--ink-muted);
+    }
+
+    .concept-example {
+      margin-top: auto;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.81rem;
+      color: var(--ink-soft);
+    }
+
+    .concept-example strong {
+      color: var(--ink);
+    }
+
+    .concept-card.is-wide {
+      grid-column: span 3;
+    }
+
+    pre {
+      background-color: var(--ink);
+      color: #f8fafc;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      padding: 1rem 1.15rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin-top: 0.5rem;
+      line-height: 1.55;
+    }
+
+    pre .kw {
+      color: var(--brand);
+      font-weight: 600;
+    }
+
+    /* SECCIÓN MODELO RELACIONAL */
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-sub {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .schema-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      align-items: start;
+    }
+
+    .table-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 0 var(--border), var(--shadow-sm);
+    }
+
+    .table-head {
+      background-color: var(--ink);
+      color: #ffffff;
+      padding: 0.7rem 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .table-head span {
+      color: var(--brand);
+      font-size: 0.72rem;
+    }
+
+    .table-cols {
+      list-style: none;
+      padding: 0.5rem 0;
+    }
+
+    .table-cols li {
+      padding: 0.42rem 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--surface-alt);
+    }
+
+    .table-cols li:last-child {
+      border-bottom: none;
+    }
+
+    .key-tag {
+      font-weight: 600;
+      color: var(--brand-ink);
+    }
+
+    /* FLUJO BÁSICO EN SQL */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .flow-step {
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 0.85rem 0.75rem;
+      box-shadow: 0 3px 0 var(--border);
+      text-align: center;
+    }
+
+    .flow-step .step-idx {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--brand-ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .flow-step .step-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+
+    @media (max-width: 820px) {
+      .concepts-grid,
+      .schema-grid {
+        grid-template-columns: 1fr;
+      }
+      .concept-card.is-wide {
+        grid-column: span 1;
+      }
+      .flow-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="topbar">
+      <a href="../index.html" class="back-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        Volver al Repositorio
+      </a>
+      <span class="brand-tag">Briam Stiven Torres · Clase 03</span>
+    </nav>
+
+    <header>
+      <div class="kicker">Bases de Datos Relacionales · SQL</div>
+      <h1>Conceptos esenciales para comprender y consultar datos</h1>
+      <p class="lead">
+        Una base de datos relacional organiza la información en tablas conectadas mediante claves, permitiendo almacenar, consultar y analizar datos de forma estructurada.
+      </p>
+    </header>
+
+    <section class="concepts-grid" aria-label="Conceptos fundamentales de bases de datos relacionales">
+      <article class="concept-card">
+        <span class="concept-num">01 · CONCEPTO</span>
+        <h2 class="concept-title">¿Qué es una base de datos relacional?</h2>
+        <p class="concept-desc">Es un sistema que almacena datos en tablas formadas por filas y columnas.</p>
+        <div class="concept-example"><strong>Ejemplo:</strong> una tabla de estudiantes puede contener código, nombre, programa y semestre.</div>
+      </article>
+
+      <article class="concept-card">
+        <span class="concept-num">02 · ENTIDADES</span>
+        <h2 class="concept-title">Tablas</h2>
+        <p class="concept-desc">Representan entidades o conceptos del mundo real.</p>
+        <div class="concept-example"><strong>Ejemplos:</strong> estudiantes, docentes, asignaturas, matrículas, libros o ventas.</div>
+      </article>
+
+      <article class="concept-card">
+        <span class="concept-num">03 · ESTRUCTURA</span>
+        <h2 class="concept-title">Filas y columnas</h2>
+        <p class="concept-desc"><strong>Filas:</strong> registros individuales.<br><strong>Columnas:</strong> atributos o características de cada registro.</p>
+        <div class="concept-example"><strong>Ejemplo:</strong> nombre, edad, correo y fecha de ingreso.</div>
+      </article>
+
+      <article class="concept-card">
+        <span class="concept-num">04 · IDENTIDAD</span>
+        <h2 class="concept-title">Clave primaria (PK)</h2>
+        <p class="concept-desc">Identifica de manera única cada registro dentro de una tabla.</p>
+        <div class="concept-example"><strong>Ejemplo:</strong> <code>ID_ESTUDIANTE</code>, <code>COD_LIBRO</code> o <code>NUM_DOCUMENTO</code>.</div>
+      </article>
+
+      <article class="concept-card">
+        <span class="concept-num">05 · VÍNCULO</span>
+        <h2 class="concept-title">Clave foránea (FK)</h2>
+        <p class="concept-desc">Permite relacionar una tabla con otra.</p>
+        <div class="concept-example"><strong>Ejemplo:</strong> una tabla de matrículas puede tener el ID del estudiante y el ID de la asignatura.</div>
+      </article>
+
+      <article class="concept-card">
+        <span class="concept-num">06 · CARDINALIDAD</span>
+        <h2 class="concept-title">Relaciones entre tablas</h2>
+        <p class="concept-desc">Las tablas se conectan para evitar duplicidad y mejorar la organización.</p>
+        <div class="concept-example"><strong>Tipos:</strong> uno a uno, uno a muchos y muchos a muchos.</div>
+      </article>
+
+      <article class="concept-card">
+        <span class="concept-num">07 · LENGUAJE</span>
+        <h2 class="concept-title">SQL</h2>
+        <p class="concept-desc">SQL significa <em>Structured Query Language</em>. Es el lenguaje utilizado para crear, consultar, modificar y administrar bases de datos relacionales.</p>
+      </article>
+
+      <article class="concept-card">
+        <span class="concept-num">09 · CONSISTENCIA</span>
+        <h2 class="concept-title">Integridad de los datos</h2>
+        <p class="concept-desc">Las bases relacionales usan reglas para mantener datos correctos, completos y consistentes.</p>
+        <div class="concept-example"><strong>Ejemplo:</strong> no permitir una matrícula de un estudiante que no existe.</div>
+      </article>
+
+      <article class="concept-card is-wide">
+        <span class="concept-num">08 · EXTRACCIÓN</span>
+        <h2 class="concept-title">Consultas básicas</h2>
+        <p class="concept-desc">Permiten recuperar información almacenada en las tablas mediante filtros y proyecciones.</p>
+        <pre><span class="kw">SELECT</span> nombre, edad
+<span class="kw">FROM</span> estudiantes
+<span class="kw">WHERE</span> semestre = 3;</pre>
+      </article>
+    </section>
+
+    <section aria-label="Ejemplo de modelo relacional">
+      <h2 class="section-title">Ejemplo de modelo relacional</h2>
+      <p class="section-sub">La tabla <strong>MATRICULAS</strong> conecta estudiantes con asignaturas mediante claves foráneas.</p>
+      <div class="schema-grid">
+        <div class="table-box">
+          <div class="table-head">ESTUDIANTES <span>Entidad</span></div>
+          <ul class="table-cols">
+            <li>ID_ESTUDIANTE <span class="key-tag">PK</span></li>
+            <li>NOMBRE <span>VARCHAR</span></li>
+            <li>CORREO <span>VARCHAR</span></li>
+          </ul>
+        </div>
+
+        <div class="table-box">
+          <div class="table-head">MATRICULAS <span>Puente N:M</span></div>
+          <ul class="table-cols">
+            <li>ID_MATRICULA <span class="key-tag">PK</span></li>
+            <li>ID_ESTUDIANTE <span class="key-tag">FK</span></li>
+            <li>ID_ASIGNATURA <span class="key-tag">FK</span></li>
+            <li>FECHA <span>DATE</span></li>
+          </ul>
+        </div>
+
+        <div class="table-box">
+          <div class="table-head">ASIGNATURAS <span>Entidad</span></div>
+          <ul class="table-cols">
+            <li>ID_ASIGNATURA <span class="key-tag">PK</span></li>
+            <li>NOMBRE_ASIGNATURA <span>VARCHAR</span></li>
+            <li>CREDITOS <span>INT</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Flujo básico en SQL">
+      <h2 class="section-title">Flujo básico en SQL</h2>
+      <p class="section-sub">Ciclo completo de vida y manipulación de datos en un motor relacional.</p>
+      <div class="flow-grid">
+        <div class="flow-step">
+          <div class="step-idx">01 · DDL</div>
+          <div class="step-name">Crear tablas</div>
+        </div>
+        <div class="flow-step">
+          <div class="step-idx">02 · DML</div>
+          <div class="step-name">Insertar datos</div>
+        </div>
+        <div class="flow-step">
+          <div class="step-idx">03 · DQL</div>
+          <div class="step-name">Consultar información</div>
+        </div>
+        <div class="flow-step">
+          <div class="step-idx">04 · DML</div>
+          <div class="step-name">Actualizar registros</div>
+        </div>
+        <div class="flow-step">
+          <div class="step-idx">05 · DML</div>
+          <div class="step-name">Eliminar datos</div>
+        </div>
+        <div class="flow-step">
+          <div class="step-idx">06 · BI</div>
+          <div class="step-name">Analizar resultados</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Clase 03 · Ciencia de Datos y Aprendizaje Automático · Briam Stiven Torres
+    </footer>
+  </div>
+</body>
+</html>
