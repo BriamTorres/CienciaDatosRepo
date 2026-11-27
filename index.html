@@ -1,23 +1,34 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Repositorio de Clases y Actividades - Ciencia de Datos y Machine Learning</title>
+  <title>Briam Stiven Torres — Ciencia de Datos y Aprendizaje Automático</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
   <style>
     :root {
-      --bg-page: #f8fafc;
-      --bg-surface: #ffffff;
-      --border-subtle: #e2e8f0;
-      --border-hover: #cbd5e1;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --tag-bg: #f1f5f9;
-      --tag-text: #334155;
-      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+      /* Paleta estricta de 3 colores: Teal de marca (#2bb8c9), Tinta (#0f172a), Neutros claros */
+      --brand: #2bb8c9;
+      --brand-ink: #148a99;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-soft: #64748b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 28px -10px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.03);
+      --shadow-lg: 0 24px 48px -14px rgba(15, 23, 42, 0.11), 0 8px 20px -6px rgba(15, 23, 42, 0.04);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     * {
@@ -27,450 +38,1394 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(at 50% 0%, rgba(43, 184, 201, 0.06) 0px, transparent 55%);
+      color: var(--ink);
+      min-height: 100vh;
       line-height: 1.6;
-      padding: 2.5rem 1.25rem;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 980px;
+    .app {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 3.25rem 1.5rem 2.75rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: padding 0.5s var(--ease-spring);
+    }
+
+    .app.is-explored {
+      padding-top: 1.5rem;
+    }
+
+    /* HEADER COMPACTO AL EXPLORAR */
+    .compact-header {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-bottom: 0;
+      transition: grid-template-rows 0.45s var(--ease-spring), opacity 0.35s var(--ease-smooth), margin 0.45s var(--ease-spring);
+    }
+
+    .compact-header-inner {
+      overflow: hidden;
+    }
+
+    .compact-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .compact-brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      padding: 0;
+    }
+
+    .compact-brand .name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .compact-brand .name span {
+      color: var(--brand-ink);
+    }
+
+    .compact-brand .course {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+    }
+
+    .app.is-explored .compact-header {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-bottom: 1.1rem;
+    }
+
+    /* HERO LIMPIO CON IDENTIDAD DE MARCA (SE OCULTA AL HACER CLIC) */
+    .hero-collapse {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-bottom: 3rem;
+      transition: grid-template-rows 0.5s var(--ease-spring), opacity 0.3s var(--ease-smooth), margin 0.5s var(--ease-spring), transform 0.5s var(--ease-spring);
+    }
+
+    .hero-collapse-inner {
+      overflow: hidden;
+    }
+
+    .app.is-explored .hero-collapse {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-bottom: 0;
+      transform: translateY(-14px);
+      pointer-events: none;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 660px;
       margin: 0 auto;
     }
 
-    header {
-      margin-bottom: 2rem;
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 1.75rem;
+    .brand-lockup {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
     }
 
-    .badge-course {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
+    .brand-name {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      font-size: 1.15rem;
+      line-height: 1;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--primary);
-      background-color: #f1f5f9;
-      border: 1px solid var(--border-subtle);
-      padding: 0.35rem 0.75rem;
-      border-radius: 9999px;
-      margin-bottom: 0.75rem;
+      color: var(--ink);
+    }
+
+    .brand-name .first {
+      font-weight: 800;
+      color: var(--brand-ink);
+    }
+
+    .brand-name .last {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .brand-rule {
+      width: 36px;
+      height: 2px;
+      background-color: var(--brand);
+    }
+
+    .hero-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
     }
 
     h1 {
-      font-size: 2rem;
+      font-size: clamp(1.75rem, 3.6vw, 2.35rem);
       font-weight: 700;
-      letter-spacing: -0.025em;
-      color: var(--text-main);
-      margin-bottom: 0.5rem;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      color: var(--ink);
+      margin-bottom: 0.55rem;
     }
 
-    .subtitle {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--ink-muted);
+      font-weight: 400;
     }
 
-    .meta-bar {
-      display: flex;
+    .hero-meta {
+      margin-top: 1rem;
+      display: inline-flex;
       flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem 1.1rem;
+      font-size: 0.83rem;
+      color: var(--ink-soft);
+    }
+
+    .hero-meta strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* DOS TARJETAS PRINCIPALES */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.5rem;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      padding-top: 0.5rem;
+      transition: all 0.55s var(--ease-spring);
     }
 
-    .meta-item strong {
-      color: var(--text-main);
-    }
-
-    /* Banner informativo sobre visualización de Notebooks */
-    .info-banner {
+    .hub-card {
+      position: relative;
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 2.25rem 2rem;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--border), 0 14px 28px -10px rgba(15, 23, 42, 0.08);
+      transition:
+        transform 0.22s var(--ease-spring),
+        box-shadow 0.22s var(--ease-spring),
+        border-color 0.22s var(--ease-smooth),
+        padding 0.45s var(--ease-spring),
+        opacity 0.35s var(--ease-smooth);
+      overflow: hidden;
       display: flex;
-      gap: 1rem;
-      align-items: flex-start;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 1.15rem 1.35rem;
-      margin-bottom: 2rem;
-      box-shadow: var(--shadow-sm);
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.6rem;
+      font-family: inherit;
     }
 
-    .info-icon {
-      font-size: 1.4rem;
-      line-height: 1;
+    .hub-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.4s var(--ease-smooth);
+      pointer-events: none;
+      background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 50%), rgba(43, 184, 201, 0.09), transparent 45%);
+    }
+
+    .hub-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 0 var(--brand), 0 22px 36px -12px rgba(15, 23, 42, 0.13);
+      border-color: var(--brand);
+    }
+
+    .hub-card:active {
+      transform: translateY(4px) scale(0.992);
+      box-shadow: 0 2px 0 var(--brand-ink), 0 4px 10px -2px rgba(15, 23, 42, 0.08);
+      transition: transform 0.07s ease, box-shadow 0.07s ease;
+    }
+
+    .hub-card:hover::before {
+      opacity: 1;
+    }
+
+    .hub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hub-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--surface-alt);
+      color: var(--brand-ink);
+      display: grid;
+      place-items: center;
+      transition: transform 0.45s var(--ease-spring), color 0.25s ease;
+    }
+
+    .hub-card:hover .hub-icon {
+      transform: scale(1.06);
+      color: var(--ink);
+    }
+
+    .hub-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      letter-spacing: 0.03em;
+    }
+
+    .hub-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+
+    .hub-desc {
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+    }
+
+    .hub-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--brand-ink);
+    }
+
+    .hub-cta svg {
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    .hub-card:hover .hub-cta svg {
+      transform: translateX(5px);
+    }
+
+    /* ESTADO EXPANDIDO */
+    .app.is-explored .hub-grid {
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .app.is-explored .hub-card {
+      padding: 0.95rem 1.35rem;
+      border-radius: 12px;
+      flex-direction: row;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 3px 0 var(--border), var(--shadow-sm);
+    }
+
+    .app.is-explored .hub-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 var(--brand), var(--shadow-md);
+    }
+
+    .app.is-explored .hub-card:active {
+      transform: translateY(2px) scale(0.995);
+      box-shadow: 0 1px 0 var(--brand-ink), var(--shadow-sm);
+    }
+
+    .app.is-explored .hub-desc,
+    .app.is-explored .hub-cta,
+    .app.is-explored .hub-icon {
+      display: none;
+    }
+
+    .app.is-explored .hub-top {
+      order: 2;
+      margin-left: auto;
+    }
+
+    .app.is-explored .hub-body {
+      order: 1;
+    }
+
+    .app.is-explored .hub-title {
+      font-size: 1.02rem;
+      margin-bottom: 0;
+    }
+
+    .hub-card.is-active {
+      border-color: var(--ink);
+      box-shadow: 0 3px 0 var(--ink), var(--shadow-md);
+    }
+
+    .hub-card.is-active .hub-count {
+      color: var(--brand-ink);
+    }
+
+    .app.is-explored .hub-card:not(.is-active) {
+      opacity: 0.6;
+    }
+
+    .app.is-explored .hub-card:not(.is-active):hover {
+      opacity: 1;
+    }
+
+    /* BARRA DE NAVEGACIÓN */
+    .stage-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+      animation: fadeSlideDown 0.45s var(--ease-spring) forwards;
+    }
+
+    .app.is-explored .stage-bar {
+      display: flex;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.45rem 0.85rem;
+      border-radius: 9px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s var(--ease-spring), border-color 0.2s ease;
+    }
+
+    .btn-back:hover {
+      border-color: var(--border-strong);
+      transform: translateX(-2px);
+    }
+
+    .stage-hint {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+
+    /* TARJETAS INTERNAS CON ANIMACIÓN EN CASCADA */
+    .items-stage {
+      display: none;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .app.is-explored .items-stage {
+      display: flex;
+    }
+
+    .item-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: 0 4px 0 var(--border), 0 8px 18px -6px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(20px) scale(0.985);
+      animation: cardEnter 0.55s var(--ease-spring) forwards;
+      transition: border-color 0.2s ease, box-shadow 0.18s var(--ease-spring), transform 0.18s var(--ease-spring);
+    }
+
+    .item-card:hover {
+      border-color: var(--brand);
+      box-shadow: 0 6px 0 var(--brand), 0 14px 26px -8px rgba(15, 23, 42, 0.09);
+    }
+
+    .item-card:not(.is-open):active {
+      transform: translateY(3px) scale(0.994);
+      box-shadow: 0 1px 0 var(--brand-ink), 0 3px 8px -2px rgba(15, 23, 42, 0.06);
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+    }
+
+    .item-card.is-open {
+      border-color: var(--ink);
+      box-shadow: 0 4px 0 var(--ink), var(--shadow-md);
+    }
+
+    .item-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 1.25rem 1.45rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .item-head-left {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      min-width: 0;
+    }
+
+    .item-index {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--brand-ink);
+      padding-left: 0.65rem;
+      border-left: 2px solid var(--brand);
       flex-shrink: 0;
     }
 
-    .info-content {
-      font-size: 0.92rem;
-      color: var(--text-main);
+    .item-titles {
+      min-width: 0;
     }
 
-    .info-content strong {
-      color: var(--primary);
+    .item-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
     }
 
-    .info-content p {
-      margin-top: 0.35rem;
-      color: var(--text-muted);
+    .item-topic {
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      margin-top: 0.15rem;
     }
 
-    .classes-grid {
+    .item-head-right {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .tags {
+      display: flex;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    .tag:not(:last-child)::after {
+      content: "/";
+      margin-left: 0.65rem;
+      color: var(--border-strong);
+    }
+
+    .chevron {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--ink-soft);
+      transition: transform 0.4s var(--ease-spring), color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .item-trigger:hover .chevron {
+      background-color: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .item-card.is-open .chevron {
+      transform: rotate(180deg);
+      color: var(--brand-ink);
+    }
+
+    /* ACORDEÓN FLUIDO */
+    .item-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.45s var(--ease-spring);
+    }
+
+    .item-card.is-open .item-collapse {
+      grid-template-rows: 1fr;
+    }
+
+    .item-collapse-inner {
+      overflow: hidden;
+    }
+
+    .item-body {
+      padding: 1.2rem 1.45rem 1.45rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .item-meta-line {
+      font-size: 0.83rem;
+      color: var(--ink-soft);
+      margin-bottom: 1rem;
+    }
+
+    .item-meta-line strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .methodology-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .method-box {
+      background-color: var(--surface-alt);
+      border-radius: 10px;
+      padding: 0.95rem 1.05rem;
+    }
+
+    .method-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand-ink);
+      margin-bottom: 0.35rem;
+    }
+
+    .method-text {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.52;
+    }
+
+    .actions-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+      margin-bottom: 0.75rem;
+    }
+
+    /* VITRINA CREATIVA DE ARTEFACTOS (HTML / PDF / COLAB) */
+    .artifacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .artifact-card {
+      position: relative;
       display: flex;
       flex-direction: column;
-      gap: 1.75rem;
-    }
-
-    .card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 1.75rem;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .card:hover {
-      border-color: var(--border-hover);
-      box-shadow: var(--shadow-md);
-    }
-
-    .card-header {
-      display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      text-decoration: none;
+      color: var(--ink);
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 0.9rem;
+      box-shadow: 0 4px 0 var(--border), 0 8px 16px -6px rgba(15, 23, 42, 0.06);
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-spring), border-color 0.2s ease;
+      overflow: hidden;
+    }
+
+    .artifact-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--brand);
+      box-shadow: 0 6px 0 var(--brand), 0 14px 24px -8px rgba(15, 23, 42, 0.1);
+    }
+
+    .artifact-card:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--brand-ink);
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+    }
+
+    /* 1. METÁFORA HTML: MINI VENTANA DE NAVEGADOR */
+    .preview-html {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
       margin-bottom: 0.75rem;
-      flex-wrap: wrap;
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 8px;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .browser-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--border-strong);
+    }
+
+    .browser-dot.is-brand {
+      background-color: var(--brand);
+    }
+
+    .browser-url {
+      margin-left: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .browser-body {
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .wire-bar {
+      height: 6px;
+      border-radius: 3px;
+      background-color: var(--border-strong);
+      width: 65%;
+    }
+
+    .wire-bar.accent {
+      background-color: var(--brand);
+      width: 40%;
+      opacity: 0.75;
+    }
+
+    .wire-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .wire-box {
+      height: 18px;
+      border-radius: 4px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    /* 2. METÁFORA PDF: HOJA SOBRESALIENDO DE UN CONTENEDOR */
+    .preview-pdf {
+      position: relative;
+      height: 68px;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-top: 8px;
+    }
+
+    .pdf-pocket {
+      position: relative;
+      width: 100%;
+      height: 36px;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+    }
+
+    .pdf-pocket-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      letter-spacing: 0.06em;
+    }
+
+    .pdf-sheet {
+      position: absolute;
+      bottom: 14px;
+      width: 78%;
+      height: 50px;
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px 10px 4px 4px;
+      padding: 8px 10px;
+      z-index: 1;
+      transform: rotate(-1.5deg);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.07);
+      transition: transform 0.35s var(--ease-spring);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pdf-sheet::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 10px;
+      height: 10px;
+      background-color: var(--surface-alt);
+      border-left: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+      border-bottom-left-radius: 3px;
+    }
+
+    .artifact-card:hover .pdf-sheet {
+      transform: translateY(-7px) rotate(0deg);
+    }
+
+    .pdf-line {
+      height: 4px;
+      border-radius: 2px;
+      background-color: var(--border);
+      width: 82%;
+    }
+
+    .pdf-line.short {
+      width: 55%;
+      background-color: var(--brand);
+      opacity: 0.7;
+    }
+
+    /* 3. METÁFORA COLAB: CELDA DE CÓDIGO EJECUTABLE */
+    .preview-colab {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      height: 68px;
+    }
+
+    .colab-play {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--brand-ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.3s var(--ease-spring), border-color 0.2s ease;
+    }
+
+    .artifact-card:hover .colab-play {
+      transform: scale(1.1);
+      border-color: var(--brand);
+    }
+
+    .colab-lines {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .colab-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--ink-muted);
+    }
+
+    .artifact-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 0.5rem;
     }
 
-    .card-title {
-      font-size: 1.35rem;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .tags-container {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
-
-    .card-tag {
-      font-size: 0.75rem;
-      background-color: var(--tag-bg);
-      color: var(--tag-text);
-      padding: 0.25rem 0.6rem;
-      border-radius: 6px;
-      font-weight: 500;
-      border: 1px solid var(--border-subtle);
-    }
-
-    .card-meta {
+    .artifact-title {
       font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
     }
 
-    .card-meta strong {
-      color: var(--text-main);
+    .artifact-action {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--brand-ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
     }
 
-    .card-description {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .card-description code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.85em;
-      background-color: var(--tag-bg);
-      padding: 0.15rem 0.35rem;
-      border-radius: 4px;
-      color: var(--text-main);
-    }
-
-    .section-subtitle {
-      font-size: 0.82rem;
+    /* DOCK COMPACTO DE DATOS Y CÓDIGO */
+    .dock-label {
+      font-size: 0.72rem;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-bottom: 0.6rem;
+      color: var(--ink-soft);
+      margin-bottom: 0.5rem;
     }
 
-    .card-actions {
+    .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
-      align-items: center;
+      gap: 0.5rem;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      font-size: 0.88rem;
+      gap: 0.42rem;
+      font-size: 0.82rem;
       font-weight: 500;
       text-decoration: none;
-      padding: 0.5rem 0.95rem;
+      padding: 0.48rem 0.85rem;
       border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
-      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 0 var(--border);
+      transition: transform 0.14s var(--ease-spring), box-shadow 0.14s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .btn-primary {
-      background-color: var(--primary);
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--brand);
+      box-shadow: 0 3px 0 var(--brand);
+      background-color: var(--surface-alt);
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 0 0 var(--border);
+      transition: transform 0.05s ease, box-shadow 0.05s ease;
+    }
+
+    .btn-main {
+      background-color: var(--ink);
       color: #ffffff;
-      border-color: var(--primary);
+      border-color: var(--ink);
+      box-shadow: 0 2px 0 #020617;
     }
 
-    .btn-primary:hover {
-      background-color: var(--primary-hover);
-      border-color: var(--primary-hover);
+    .btn-main:hover {
+      background-color: #1e293b;
+      border-color: #1e293b;
+      box-shadow: 0 3px 0 #020617;
     }
 
-    .btn-secondary {
-      background-color: var(--tag-bg);
-      color: var(--text-main);
+    .btn-brand {
+      color: var(--brand-ink);
     }
 
-    .btn-secondary:hover {
-      background-color: #e2e8f0;
-      border-color: var(--border-hover);
-    }
-
-    .btn-outline-primary {
-      background-color: transparent;
-      color: var(--primary);
-      border-color: var(--border-subtle);
-    }
-
-    .btn-outline-primary:hover {
-      background-color: #eff6ff;
-      border-color: var(--primary);
+    .btn svg {
+      flex-shrink: 0;
     }
 
     footer {
-      margin-top: 3.5rem;
+      margin-top: auto;
+      padding-top: 3rem;
       text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 1.5rem;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
     }
 
     footer a {
-      color: var(--primary);
+      color: var(--brand-ink);
       text-decoration: none;
+      font-weight: 500;
     }
 
     footer a:hover {
       text-decoration: underline;
     }
+
+    @keyframes cardEnter {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes fadeSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 780px) {
+      .hub-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .methodology-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tags,
+      .stage-hint {
+        display: none;
+      }
+
+      .app {
+        padding-top: 2.25rem;
+      }
+    }
   </style>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <span class="badge-course">Especialización • Semestre 1</span>
-      <h1>Ciencia de Datos y Aprendizaje Automático</h1>
-      <p class="subtitle">Directorio central de prácticas, protocolos reproducibles, análisis exploratorios y modelos en R y Python.</p>
-      <div class="meta-bar">
-        <div class="meta-item">Estudiante: <strong>Briam Torres</strong></div>
-        <div class="meta-item">Repositorio: <strong>BriamTorres/CienciaDatosRepo</strong></div>
-        <div class="meta-item">Plataforma: <strong>GitHub Pages</strong></div>
-      </div>
-    </header>
 
-    <!-- GUÍA RÁPIDA DE VISUALIZACIÓN DE NOTEBOOKS -->
-    <div class="info-banner">
-      <div class="info-icon">💡</div>
-      <div class="info-content">
-        <strong>¿Cómo visualizar los Jupyter Notebooks (.ipynb) sin descargar nada?</strong>
-        <p>
-          Los navegadores web no interpretan archivos <code>.ipynb</code> en bruto. Para que puedas revisar los resultados al instante sin descargar archivos ni configurar entornos locales, cada notebook fue convertido a un <strong>reporte HTML interactivo</strong> que conserva todo el código, tablas y gráficos. Haz clic en <em>"Ver Notebook (HTML interactivo) ↗"</em> o ábrelo directamente en <em>Google Colab</em> con un solo clic.
-        </p>
+<body>
+  <div class="app" id="app">
+    <!-- HEADER SUPER SIMPLE AL ABRIR CATEGORÍA -->
+    <div class="compact-header" aria-hidden="true">
+      <div class="compact-header-inner">
+        <div class="compact-bar">
+          <button type="button" class="compact-brand" id="btn-home" title="Volver a portada">
+            <span class="name"><span>Briam</span> Torres</span>
+            <span class="course">· Repo Ciencia de Datos</span>
+          </button>
+          <button type="button" class="btn-back" id="btn-back">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            Inicio
+          </button>
+        </div>
       </div>
     </div>
 
-    <main class="classes-grid">
-      <!-- CLASE 1 -->
-      <article class="card">
-        <div class="card-header">
-          <h2 class="card-title">Clase 01: Limpieza y Diagnóstico de Datos</h2>
-          <div class="tags-container">
-            <span class="card-tag">R Markdown</span>
-            <span class="card-tag">HTML</span>
+    <div class="hero-collapse">
+      <div class="hero-collapse-inner">
+        <header class="hero">
+          <div class="brand-lockup">
+            <div class="brand-name" aria-label="Briam Stiven Torres">
+              <span class="first">Briam</span>
+              <span class="last">Stiven Torres</span>
+            </div>
+            <div class="brand-rule" aria-hidden="true"></div>
+            <div class="hero-kicker">Especialización en IA · Semestre 1</div>
           </div>
-        </div>
-        <p class="card-description">
-          Diagnóstico de calidad de datos (<em>Data Profiling</em>) sobre variables cualitativas y cuantitativas: 
-          detección de errores de digitación, tratamiento de valores nulos (<code>NA</code>), salarios negativos, 
-          inconsistencias por sensibilidad a mayúsculas/minúsculas y corrección de outliers con gráficos de caja.
-        </p>
-        <div class="section-subtitle">Accesos y Resultados:</div>
-        <div class="card-actions">
-          <a class="btn btn-primary" href="Clase1/Protocolo/limpiezaDatos.html" target="_blank">
-            Abrir Reporte HTML ↗
-          </a>
-          <a class="btn btn-secondary" href="Clase1/Protocolo/limpiezaDatos.Rmd" target="_blank">
-            Código Fuente (.Rmd)
-          </a>
-          <a class="btn btn-secondary" href="Clase1/Resultados/dataset_clase_1_limpio.csv" download>
-            Dataset Limpio (.csv)
-          </a>
-        </div>
-      </article>
+          <h1>Ciencia de Datos y Aprendizaje Automático</h1>
+          <p class="hero-subtitle">Repositorio académico de Briam Stiven Torres para la toma de decisiones basada en
+            datos.</p>
+          <div class="hero-meta">
+            <span>Repositorio: <strong>BriamTorres/CienciaDatosRepo</strong></span>
+            <span>·</span>
+            <span>Entornos: <strong>R, Python, SQL &amp; ML</strong></span>
+          </div>
+        </header>
+      </div>
+    </div>
 
-      <!-- ACTIVIDAD 1 -->
-      <article class="card">
-        <div class="card-header">
-          <h2 class="card-title">Actividad 01: Fortalecimiento del Capital Humano en Colombia</h2>
-          <div class="tags-container">
-            <span class="card-tag">Proyecto EDA</span>
-            <span class="card-tag">GEIH DANE</span>
-            <span class="card-tag">R</span>
+    <!-- DOS TARJETAS PRINCIPALES -->
+    <section class="hub-grid" aria-label="Categorías del repositorio">
+      <button type="button" class="hub-card" data-category="clases" id="card-clases">
+        <div class="hub-top">
+          <div class="hub-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
           </div>
+          <span class="hub-count">02 SESIONES</span>
         </div>
-        <div class="card-meta">
-          Integrantes: <strong>Leidy Tatiana Jimenez • Nelson Felipe Guerrero Páez • Briam Stiven Torres Salamanca</strong> &nbsp;|&nbsp; Docente: <strong>Jairo Enrique Alba Talero</strong>
+        <div class="hub-body">
+          <h2 class="hub-title">Clases</h2>
+          <p class="hub-desc">Sesiones prácticas, protocolos de limpieza, perfilado de datos y pipelines reproducibles
+            en R y Python.</p>
         </div>
-        <p class="card-description">
-          Análisis exploratorio y diagnóstico profundo sobre la relación entre el nivel educativo formal y los ingresos laborales en Colombia a partir de los microdatos oficiales de la GEIH del DANE (28.842 trabajadores analizados). Incluye integración relacional de módulos, tratamiento metodológico de valores nulos y ceros, 12 estadísticos descriptivos, asimetría salarial, retornos a la educación superior y matriz de priorización sectorial de 44 ramas económicas (CIIU Rev. 4).
-        </p>
-        <div class="section-subtitle">Accesos y Resultados:</div>
-        <div class="card-actions">
-          <a class="btn btn-primary" href="Actividad1/actividad-1-analisis-de-datos.html" target="_blank">
-            Abrir Reporte HTML ↗
-          </a>
-          <a class="btn btn-secondary" href="Actividad1/Entrega_Tarea_1_EDA.pdf" target="_blank">
-            Documento PDF 📄
-          </a>
-          <a class="btn btn-secondary" href="Actividad1/documento_entrega_tarea_1_eda.html" target="_blank">
-            Ficha APA 7
-          </a>
-          <a class="btn btn-secondary" href="Actividad1/guia_repaso_pasos_eda.html" target="_blank">
-            Guía de Repaso ⚡
-          </a>
-          <a class="btn btn-secondary" href="Actividad1/actividad-1-analisis-de-datos.Rmd" target="_blank">
-            Código Fuente (.Rmd)
-          </a>
-          <a class="btn btn-secondary" href="Actividad1/tabla_priorizacion_sectorial.csv" download>
-            Matriz Sectorial (.csv)
-          </a>
-          <a class="btn btn-secondary" href="https://github.com/BriamTorres/CienciaDatosRepo/tree/main/Actividad1" target="_blank">
-            Ver en GitHub ↗
-          </a>
-        </div>
-      </article>
+        <span class="hub-cta">
+          Explorar clases
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </span>
+      </button>
 
-      <!-- CLASE 2 -->
-      <article class="card">
-        <div class="card-header">
-          <h2 class="card-title">Clase 02: Carga, Limpieza y Preparación de Datos con Python</h2>
-          <div class="tags-container">
-            <span class="card-tag">Python</span>
-            <span class="card-tag">Jupyter Notebook</span>
-            <span class="card-tag">Scikit-Learn</span>
+      <button type="button" class="hub-card" data-category="actividades" id="card-actividades">
+        <div class="hub-top">
+          <div class="hub-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" />
+              <path d="M8.5 2h7" />
+              <path d="M7 16h10" />
+            </svg>
           </div>
+          <span class="hub-count">03 TALLERES</span>
         </div>
-        <p class="card-description">
-          Flujo completo de depuración y preparación de datos sociodemográficos en Python: conexión y lectura de datos desde Google Drive mediante enlace directo de descarga, auditoría estructural de tipos y completitud, imputación de valores faltantes, codificación One-Hot para variables categóricas, escalado numérico y exportación desacoplada de datasets para análisis descriptivo y modelado predictivo.
-        </p>
-        <div class="section-subtitle">Visualización y Entornos de Ejecución:</div>
-        <div class="card-actions" style="margin-bottom: 0.9rem;">
-          <a class="btn btn-primary" href="Clase2/Archivo_clase.html" target="_blank">
-            Ver Notebook (HTML interactivo) ↗
-          </a>
-          <a class="btn btn-outline-primary" href="https://colab.research.google.com/github/BriamTorres/CienciaDatosRepo/blob/main/Clase2/Archivo_clase.ipynb" target="_blank">
-            Abrir en Google Colab ⚡
-          </a>
-          <a class="btn btn-secondary" href="Clase2/Archivo_clase.ipynb" download>
-            Descargar Notebook (.ipynb)
-          </a>
-          <a class="btn btn-secondary" href="https://github.com/BriamTorres/CienciaDatosRepo/tree/main/Clase2" target="_blank">
-            Ver Carpeta en GitHub ↗
-          </a>
+        <div class="hub-body">
+          <h2 class="hub-title">Actividades</h2>
+          <p class="hub-desc">Talleres evaluativos, análisis exploratorios (EDA), preparación para ML y analítica
+            académica con SQL.</p>
         </div>
-        <div class="section-subtitle">Archivos y Datasets Generados:</div>
-        <div class="card-actions">
-          <a class="btn btn-secondary" href="Clase2/conexion_drive.md" target="_blank">
-            Guía Conexión Drive (.md)
-          </a>
-          <a class="btn btn-secondary" href="Clase2/dataset_clase_1.csv" download>
-            Dataset Original (.csv)
-          </a>
-          <a class="btn btn-secondary" href="Clase2/dataset_limpio_descriptivo.csv" download>
-            Dataset Descriptivo (.csv)
-          </a>
-          <a class="btn btn-secondary" href="Clase2/dataset_preparado_ml.csv" download>
-            Dataset Preparado ML (.csv)
-          </a>
-        </div>
-      </article>
+        <span class="hub-cta">
+          Explorar actividades
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </span>
+      </button>
+    </section>
 
-      <!-- ACTIVIDAD 2 -->
-      <article class="card">
-        <div class="card-header">
-          <h2 class="card-title">Actividad 02: Preparación de Datos y Optimización Energética UPTC</h2>
-          <div class="tags-container">
-            <span class="card-tag">Taller Práctico II</span>
-            <span class="card-tag">Jupyter Notebook</span>
-            <span class="card-tag">Machine Learning</span>
-          </div>
-        </div>
-        <div class="card-meta">
-          Universidad Pedagógica y Tecnológica de Colombia (UPTC) • Sede Duitama • Modelos de Consumo Energético
-        </div>
-        <p class="card-description">
-          Pipeline riguroso de preparación de datos y análisis exploratorio para la optimización del consumo energético institucional de la UPTC (comedores, salones, laboratorios, auditorios y oficinas). Desarrollado bajo 4 fases metodológicas alineadas a la máxima rúbrica de evaluación: <strong>Fase I</strong> (Carga y <em>Data Profiling</em> estructural), <strong>Fase II</strong> (Limpieza, tratamiento de nulos, valores atípicos y consistencia física), <strong>Fase III</strong> (EDA multivariado de patrones temporales por sector) y <strong>Fase IV</strong> (Ingeniería de variables, transformaciones y selección de features para modelos de aprendizaje automático, con foco específico en la sede Duitama).
-        </p>
-        <div class="section-subtitle">Visualización y Entornos de Ejecución:</div>
-        <div class="card-actions" style="margin-bottom: 0.9rem;">
-          <a class="btn btn-primary" href="Actividad2/actividad2.html" target="_blank">
-            Ver Notebook (HTML interactivo) ↗
-          </a>
-          <a class="btn btn-outline-primary" href="https://colab.research.google.com/github/BriamTorres/CienciaDatosRepo/blob/main/Actividad2/actividad2.ipynb" target="_blank">
-            Abrir en Google Colab ⚡
-          </a>
-          <a class="btn btn-secondary" href="Actividad2/actividad2.ipynb" download>
-            Descargar Notebook (.ipynb)
-          </a>
-          <a class="btn btn-secondary" href="https://github.com/BriamTorres/CienciaDatosRepo/tree/main/Actividad2" target="_blank">
-            Ver Carpeta en GitHub ↗
-          </a>
-        </div>
-        <div class="section-subtitle">Documentación y Datasets:</div>
-        <div class="card-actions">
-          <a class="btn btn-secondary" href="Actividad2/guia_explicativa_paso_a_paso.html" target="_blank">
-            Guía Metodológica (Qué, Cómo, Por qué) 💡
-          </a>
-          <a class="btn btn-secondary" href="Actividad2/Taller II. Especialización en IA.pdf" target="_blank">
-            Guía Oficial del Taller (PDF) 📄
-          </a>
-          <a class="btn btn-secondary" href="Actividad2/instrucciones.md" target="_blank">
-            Rúbrica y Fases (.md)
-          </a>
-          <a class="btn btn-secondary" href="Actividad2/dataset_limpio_descriptivo_duitama.csv" download>
-            Dataset Descriptivo Duitama (.csv)
-          </a>
-          <a class="btn btn-secondary" href="Actividad2/dataset_preparado_ml_duitama.csv" download>
-            Dataset Preparado ML (.csv)
-          </a>
-        </div>
-      </article>
-    </main>
+    <!-- INDICADOR SUTIL DE DESPLIEGUE -->
+    <div class="stage-bar">
+      <span class="stage-hint">Selecciona una tarjeta para desplegar qué se hizo, por qué, para qué y cómo</span>
+    </div>
+
+    <!-- LISTA DINÁMICA -->
+    <main class="items-stage" id="items-stage" aria-live="polite"></main>
 
     <footer>
-      <p>Publicado con GitHub Pages • Repositorio <a href="https://github.com/BriamTorres/CienciaDatosRepo" target="_blank">BriamTorres/CienciaDatosRepo</a></p>
+      Publicado con GitHub Pages · <a href="https://github.com/BriamTorres/CienciaDatosRepo" target="_blank"
+        rel="noopener">BriamTorres/CienciaDatosRepo</a>
     </footer>
   </div>
+
+  <script>
+    const ICONS = {
+      external: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
+      play: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>`,
+      code: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+      file: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>`,
+      download: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>`,
+      database: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>`,
+      folder: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>`
+    };
+
+    const DATA = {
+      clases: [
+        {
+          code: "CLASE 01",
+          title: "Limpieza y Diagnóstico de Datos",
+          topic: "Data Profiling y depuración estructural en R Markdown",
+          tags: ["R Markdown", "HTML", "Data Cleaning"],
+          meta: "Protocolo reproducible en R · Dataset sociodemográfico",
+          que: "Diagnóstico completo de calidad de datos sobre variables cualitativas y cuantitativas: detección de errores de digitación, valores nulos (NA), salarios negativos, inconsistencias de mayúsculas/minúsculas y outliers.",
+          porQueParaQue: "Los datos crudos contienen ruido que sesga cualquier modelo o estadística. El objetivo fue garantizar un dataset íntegro y confiable antes de pasar a análisis descriptivos o predictivos.",
+          como: "Mediante R Markdown se automatizó el perfilado, estandarización de texto, imputación y corrección de valores atípicos con diagramas de caja, exportando el resultado limpio.",
+          artifacts: [
+            { kind: "html", title: "Reporte Interactivo", file: "limpiezaDatos.html", href: "Clase1/Protocolo/limpiezaDatos.html" }
+          ],
+          actions: [
+            { label: "Código Fuente (.Rmd)", href: "Clase1/Protocolo/limpiezaDatos.Rmd", icon: "code", type: "default" },
+            { label: "Dataset Limpio (.csv)", href: "Clase1/Resultados/dataset_clase_1_limpio.csv", icon: "download", download: true, type: "default" }
+          ]
+        },
+        {
+          code: "CLASE 02",
+          title: "Carga, Limpieza y Preparación de Datos con Python",
+          topic: "Preprocesamiento, codificación y escalado para Machine Learning",
+          tags: ["Python", "Jupyter", "Scikit-Learn"],
+          meta: "Pipeline en Google Colab / Jupyter Notebook",
+          que: "Flujo integral de lectura remota desde Google Drive, auditoría de tipos y completitud, imputación de faltantes, codificación One-Hot, escalado numérico y separación de datasets.",
+          porQueParaQue: "Preparar los datos para que algoritmos de Machine Learning puedan entrenarse sin errores de formato ni fuga de información, separando la vista descriptiva de la matriz de entrenamiento.",
+          como: "Usando Pandas y Scikit-Learn en un Jupyter Notebook reproducible, con descarga directa desde Drive y exportación desacoplada de dos datasets (descriptivo y preparado para ML).",
+          artifacts: [
+            { kind: "html", title: "Notebook Interactivo", file: "Archivo_clase.html", href: "Clase2/Archivo_clase.html" },
+            { kind: "colab", title: "Ejecutar en la Nube", file: "Google Colab", href: "https://colab.research.google.com/github/BriamTorres/CienciaDatosRepo/blob/main/Clase2/Archivo_clase.ipynb" }
+          ],
+          actions: [
+            { label: "Notebook (.ipynb)", href: "Clase2/Archivo_clase.ipynb", icon: "download", download: true, type: "default" },
+            { label: "Guía Drive (.md)", href: "Clase2/conexion_drive.md", icon: "file", type: "default" },
+            { label: "Dataset Descriptivo (.csv)", href: "Clase2/dataset_limpio_descriptivo.csv", icon: "download", download: true, type: "default" },
+            { label: "Dataset ML (.csv)", href: "Clase2/dataset_preparado_ml.csv", icon: "download", download: true, type: "default" },
+            { label: "Carpeta GitHub", href: "https://github.com/BriamTorres/CienciaDatosRepo/tree/main/Clase2", icon: "folder", type: "default" }
+          ]
+        }
+      ],
+      actividades: [
+        {
+          code: "ACTIVIDAD 01",
+          title: "Fortalecimiento del Capital Humano en Colombia",
+          topic: "Análisis Exploratorio de Datos (EDA) sobre microdatos GEIH del DANE",
+          tags: ["EDA", "GEIH DANE", "R"],
+          meta: "Integrantes: Leidy Tatiana Jimenez · Nelson Felipe Guerrero · Briam Stiven Torres | Docente: Jairo Enrique Alba",
+          que: "Estudio de la relación entre nivel educativo formal e ingresos laborales en 28.842 trabajadores colombianos, integrando módulos del DANE y construyendo una matriz de priorización de 44 ramas económicas (CIIU Rev. 4).",
+          porQueParaQue: "Identificar brechas salariales, retornos reales a la educación superior y sectores estratégicos donde la inversión en capital humano genera mayor impacto económico.",
+          como: "Cruce relacional de microdatos en R, tratamiento metodológico de ceros y nulos, cálculo de 12 estadísticos descriptivos, análisis de asimetría salarial y entrega en reporte HTML y PDF APA 7.",
+          artifacts: [
+            { kind: "html", title: "Reporte EDA Completo", file: "actividad-1-analisis-de-datos.html", href: "Actividad1/actividad-1-analisis-de-datos.html" },
+            { kind: "pdf", title: "Informe Final PDF", file: "Entrega_Tarea_1_EDA.pdf", href: "Actividad1/Entrega_Tarea_1_EDA.pdf" },
+            { kind: "html", title: "Ficha APA 7", file: "documento_entrega_tarea_1_eda.html", href: "Actividad1/documento_entrega_tarea_1_eda.html" }
+          ],
+          actions: [
+            { label: "Guía de Repaso", href: "Actividad1/guia_repaso_pasos_eda.html", icon: "file", type: "default" },
+            { label: "Código Fuente (.Rmd)", href: "Actividad1/actividad-1-analisis-de-datos.Rmd", icon: "code", type: "default" },
+            { label: "Matriz Sectorial (.csv)", href: "Actividad1/tabla_priorizacion_sectorial.csv", icon: "download", download: true, type: "default" },
+            { label: "Ver en GitHub", href: "https://github.com/BriamTorres/CienciaDatosRepo/tree/main/Actividad1", icon: "folder", type: "default" }
+          ]
+        },
+        {
+          code: "ACTIVIDAD 02",
+          title: "Preparación de Datos y Optimización Energética UPTC",
+          topic: "Pipeline de limpieza, EDA multivariado e ingeniería de características",
+          tags: ["Python", "ML Prep", "UPTC Duitama"],
+          meta: "Taller Práctico II · Universidad Pedagógica y Tecnológica de Colombia (Sede Duitama)",
+          que: "Pipeline de 4 fases sobre consumos energéticos institucionales (laboratorios, oficinas, salones, auditorios y comedores): Data Profiling, limpieza de 155 anomalías, EDA multivariado y preparación de matriz sin Data Leakage.",
+          porQueParaQue: "Habilitar modelos predictivos de demanda energética horaria en la sede Duitama y sustentar decisiones de eficiencia energética y dimensionamiento solar fotovoltaico.",
+          como: "Implementado en Python/Jupyter con imputación por mediana, resolución de colisiones temporales, codificación One-Hot, extracción cronológica y escalado separado de entrenamiento y prueba.",
+          artifacts: [
+            { kind: "html", title: "Notebook Interactivo", file: "actividad2.html", href: "Actividad2/actividad2.html" },
+            { kind: "colab", title: "Ejecutar en la Nube", file: "Google Colab", href: "https://colab.research.google.com/github/BriamTorres/CienciaDatosRepo/blob/main/Actividad2/actividad2.ipynb" },
+            { kind: "pdf", title: "Guía Oficial Taller II", file: "Taller II. Especialización en IA.pdf", href: "Actividad2/Taller II. Especialización en IA.pdf" }
+          ],
+          actions: [
+            { label: "Guía (Qué, Cómo, Por qué)", href: "Actividad2/guia_explicativa_paso_a_paso.html", icon: "file", type: "default" },
+            { label: "Notebook (.ipynb)", href: "Actividad2/actividad2.ipynb", icon: "download", download: true, type: "default" },
+            { label: "Dataset Descriptivo (.csv)", href: "Actividad2/dataset_limpio_descriptivo_duitama.csv", icon: "download", download: true, type: "default" },
+            { label: "Dataset ML (.csv)", href: "Actividad2/dataset_preparado_ml_duitama.csv", icon: "download", download: true, type: "default" },
+            { label: "Carpeta GitHub", href: "https://github.com/BriamTorres/CienciaDatosRepo/tree/main/Actividad2", icon: "folder", type: "default" }
+          ]
+        },
+        {
+          code: "ACTIVIDAD 03",
+          title: "Analítica Académica con SQL y Auditoría Text-to-SQL",
+          topic: "Consultas relacionales, DML, agregaciones y validación crítica de IA",
+          tags: ["SQLite", "SQL", "Text-to-SQL"],
+          meta: "Taller Práctico Integrado · Base de datos académica university.db (11 tablas)",
+          que: "Batería progresiva de consultas SQL (Bloques A–E: selección, DML con verificación, INNER/LEFT JOIN, auditoría de huérfanos, GROUP BY/HAVING) más 2 retos integradores con CTEs y auditoría de cruces horarios generados por IA.",
+          porQueParaQue: "Apoyar decisiones académicas y administrativas (ocupación de cupos, carga docente, deserción y conflictos de matrícula) y evaluar críticamente errores lógicos en consultas Text-to-SQL.",
+          como: "Ejecución en SQLite (university.db) mediante script SQL consolidado y Jupyter Notebook en Python/Pandas, documentando cada resultado con su interpretación institucional y auditoría lógica.",
+          artifacts: [
+            { kind: "html", title: "Notebook Interactivo", file: "actividad3.html", href: "Actividad3/actividad3.html" },
+            { kind: "colab", title: "Ejecutar en la Nube", file: "Google Colab", href: "https://colab.research.google.com/drive/1FPmTARirhHvA1ka_5X3EiwaTiRFIl75Z" },
+            { kind: "pdf", title: "Guía Oficial Taller SQL", file: "Taller_SQL_IA_Antigravity.pdf", href: "Actividad3/Taller_SQL_IA_Antigravity (2).pdf" }
+          ],
+          actions: [
+            { label: "Script SQL (.sql)", href: "Actividad3/taller_consultas.sql", icon: "code", type: "default" },
+            { label: "Notebook (.ipynb)", href: "Actividad3/Taller_SQL_IA.ipynb", icon: "download", download: true, type: "default" },
+            { label: "Base de Datos (.db)", href: "Actividad3/university.db", icon: "database", download: true, type: "default" },
+            { label: "Carpeta GitHub", href: "https://github.com/BriamTorres/CienciaDatosRepo/tree/main/Actividad3", icon: "folder", type: "default" }
+          ]
+        }
+      ]
+    };
+
+    const app = document.getElementById("app");
+    const stage = document.getElementById("items-stage");
+    const hubCards = document.querySelectorAll(".hub-card");
+    const btnBack = document.getElementById("btn-back");
+    const btnHome = document.getElementById("btn-home");
+    const compactHeader = document.querySelector(".compact-header");
+    let activeCategory = null;
+
+    hubCards.forEach(card => {
+      card.addEventListener("mousemove", e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+
+      card.addEventListener("click", () => {
+        selectCategory(card.dataset.category);
+      });
+    });
+
+    function resetView() {
+      activeCategory = null;
+      app.classList.remove("is-explored");
+      compactHeader.setAttribute("aria-hidden", "true");
+      hubCards.forEach(c => c.classList.remove("is-active"));
+      stage.innerHTML = "";
+    }
+
+    btnBack.addEventListener("click", resetView);
+    btnHome.addEventListener("click", resetView);
+
+    function selectCategory(category) {
+      if (activeCategory === category) return;
+      activeCategory = category;
+
+      app.classList.add("is-explored");
+      compactHeader.setAttribute("aria-hidden", "false");
+      hubCards.forEach(c => {
+        c.classList.toggle("is-active", c.dataset.category === category);
+      });
+
+      renderItems(DATA[category]);
+    }
+
+    function renderArtifactPreview(art) {
+      if (art.kind === "html") {
+        return `
+          <div class="preview-html" aria-hidden="true">
+            <div class="browser-bar">
+              <span class="browser-dot is-brand"></span>
+              <span class="browser-dot"></span>
+              <span class="browser-dot"></span>
+              <span class="browser-url">${art.file}</span>
+            </div>
+            <div class="browser-body">
+              <div class="wire-bar accent"></div>
+              <div class="wire-bar"></div>
+              <div class="wire-cols">
+                <div class="wire-box"></div>
+                <div class="wire-box"></div>
+              </div>
+            </div>
+          </div>`;
+      }
+      if (art.kind === "pdf") {
+        return `
+          <div class="preview-pdf" aria-hidden="true">
+            <div class="pdf-sheet">
+              <div class="pdf-line short"></div>
+              <div class="pdf-line"></div>
+              <div class="pdf-line"></div>
+            </div>
+            <div class="pdf-pocket">
+              <span class="pdf-pocket-label">DOCUMENTO PDF</span>
+              <span class="pdf-pocket-label">${art.file.slice(0, 18)}${art.file.length > 18 ? "…" : ""}</span>
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="preview-colab" aria-hidden="true">
+          <div class="colab-play">${ICONS.play}</div>
+          <div class="colab-lines">
+            <div class="colab-code">In [1]: ejecutar_notebook()</div>
+            <div class="wire-bar accent"></div>
+          </div>
+        </div>`;
+    }
+
+    function renderItems(items) {
+      stage.innerHTML = "";
+      items.forEach((item, index) => {
+        const article = document.createElement("article");
+        article.className = "item-card";
+        article.style.animationDelay = `${index * 85}ms`;
+
+        const tagsHtml = item.tags.map(t => `<span class="tag">${t}</span>`).join("");
+        const artifactsHtml = (item.artifacts || []).map(art => `
+          <a class="artifact-card" href="${art.href}" target="_blank" rel="noopener">
+            ${renderArtifactPreview(art)}
+            <div class="artifact-footer">
+              <span class="artifact-title">${art.title}</span>
+              <span class="artifact-action">Abrir ${ICONS.external}</span>
+            </div>
+          </a>
+        `).join("");
+
+        const actionsHtml = item.actions.map(act => {
+          const cls = act.type === "main" ? "btn btn-main" : act.type === "brand" ? "btn btn-brand" : "btn";
+          const attrs = act.download ? `download` : `target="_blank" rel="noopener"`;
+          return `<a class="${cls}" href="${act.href}" ${attrs}>${ICONS[act.icon] || ""}<span>${act.label}</span></a>`;
+        }).join("");
+
+        article.innerHTML = `
+          <button type="button" class="item-trigger" aria-expanded="false">
+            <div class="item-head-left">
+              <span class="item-index">${item.code}</span>
+              <div class="item-titles">
+                <div class="item-title">${item.title}</div>
+                <div class="item-topic">${item.topic}</div>
+              </div>
+            </div>
+            <div class="item-head-right">
+              <div class="tags">${tagsHtml}</div>
+              <span class="chevron" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </div>
+          </button>
+          <div class="item-collapse">
+            <div class="item-collapse-inner">
+              <div class="item-body">
+                <div class="item-meta-line"><strong>Contexto:</strong> ${item.meta}</div>
+                <div class="methodology-grid">
+                  <div class="method-box">
+                    <div class="method-label">¿Qué se hizo?</div>
+                    <p class="method-text">${item.que}</p>
+                  </div>
+                  <div class="method-box">
+                    <div class="method-label">¿Por qué y para qué?</div>
+                    <p class="method-text">${item.porQueParaQue}</p>
+                  </div>
+                  <div class="method-box">
+                    <div class="method-label">¿Cómo se hizo?</div>
+                    <p class="method-text">${item.como}</p>
+                  </div>
+                </div>
+                <div class="actions-label">Entregables Visuales</div>
+                <div class="artifacts-grid">${artifactsHtml}</div>
+                <div class="dock-label">Código, Datos y Repositorio</div>
+                <div class="actions">${actionsHtml}</div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const trigger = article.querySelector(".item-trigger");
+        trigger.addEventListener("click", () => {
+          const isOpen = article.classList.toggle("is-open");
+          trigger.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        stage.appendChild(article);
+      });
+    }
+  </script>
 </body>
+
 </html>
