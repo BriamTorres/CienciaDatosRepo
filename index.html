@@ -1135,7 +1135,7 @@
               <path d="M7 16h10" />
             </svg>
           </div>
-          <span class="hub-count">05 TALLERES</span>
+          <span class="hub-count">06 TALLERES</span>
         </div>
         <div class="hub-body">
           <h2 class="hub-title">Actividades</h2>
@@ -1357,6 +1357,28 @@
             { label: "Métricas (.json)", href: "TallerPracticoMachineLearningSalud/metricas_modelos.json", icon: "file", type: "default" },
             { label: "Dependencias (.txt)", href: "TallerPracticoMachineLearningSalud/requirements.txt", icon: "file", type: "default" },
             { label: "Carpeta GitHub", href: "https://github.com/BriamTorres/CienciaDatosRepo/tree/main/TallerPracticoMachineLearningSalud", icon: "folder", type: "default" }
+          ]
+        },
+        {
+          code: "ACTIVIDAD 06",
+          title: "Estimación de Duración de Consulta Médica (Taller Grupo 6)",
+          topic: "Regresión de Agenda Clínica en PostgreSQL (Neon), ML (.joblib) y Streamlit Cloud",
+          tags: ["Regresión ML", "Streamlit Cloud", "Grupo 6"],
+          meta: "Integrantes: Yerson Bautista · Oscar David Perilla · Briam Stiven Torres | Docente: Jairo Enrique Alba Talero",
+          que: "Solución end-to-end para el Grupo 6 que conecta a PostgreSQL en Neon (neondb), cruza 5 tablas clínicas sin Data Leakage y compara ElasticNet, KNeighborsRegressor y HistGradientBoostingRegressor (R² = 0.8212, RMSE = 4.18 min).",
+          porQueParaQue: "Personalizar la duración de los bloques de agenda médica (15–50 min) según la complejidad del paciente y la experiencia del médico para evitar retrasos en cadena.",
+          como: "Limpieza determinística en Python/Pandas, encapsulamiento en Pipelines con ColumnTransformer (.joblib), presentación interactiva HTML y despliegue en vivo en Streamlit Cloud.",
+          artifacts: [
+            { kind: "html", title: "Presentación Interactiva", file: "taller_salud.html", href: "TallerGrupo6/taller_salud.html" },
+            { kind: "colab", title: "Ejecutar en la Nube", file: "Google Colab", href: "https://colab.research.google.com/github/BriamTorres/CienciaDatosRepo/blob/main/TallerGrupo6/taller_salud.ipynb" },
+            { kind: "pdf", title: "Guía Oficial Taller ML", file: "Taller_ML_Toma_Decisiones_Salud_6_Grupos (2).pdf", href: "TallerGrupo6/Taller_ML_Toma_Decisiones_Salud_6_Grupos (2).pdf" }
+          ],
+          actions: [
+            { label: "Abrir App en Vivo (Streamlit)", href: "https://grupo6estimadorconsulta.streamlit.app/", icon: "code", type: "main" },
+            { label: "Presentación HTML", href: "TallerGrupo6/taller_salud.html", icon: "file", type: "default" },
+            { label: "Notebook (.ipynb)", href: "TallerGrupo6/taller_salud.ipynb", icon: "download", download: true, type: "default" },
+            { label: "Métricas (.json)", href: "TallerGrupo6/metricas_modelos.json", icon: "file", type: "default" },
+            { label: "Carpeta GitHub", href: "https://github.com/BriamTorres/CienciaDatosRepo/tree/main/TallerGrupo6", icon: "folder", type: "default" }
           ]
         }
       ]
