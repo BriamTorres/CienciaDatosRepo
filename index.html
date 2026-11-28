@@ -1358,32 +1358,6 @@
             { label: "Dependencias (.txt)", href: "TallerPracticoMachineLearningSalud/requirements.txt", icon: "file", type: "default" },
             { label: "Carpeta GitHub", href: "https://github.com/BriamTorres/CienciaDatosRepo/tree/main/TallerPracticoMachineLearningSalud", icon: "folder", type: "default" }
           ]
-        },
-        {
-          code: "ACTIVIDAD 04",
-          title: "Almacenamiento en la Nube y Vinculación de Medios (Cloudinary)",
-          topic: "Carga de activos visuales vía API REST y consumo mediante URL segura",
-          tags: ["Cloudinary", "API REST", "Web"],
-          meta: "Integración de Medios · Cloud Name: mlvmgajq | URL Segura HTTPS",
-          que: "Carga programática de imagen mediante la API firmada de Cloudinary (SHA-1) y vinculación directa en el portafolio web a través de su URL pública segura.",
-          porQueParaQue: "Centralizar y servir activos multimedia optimizados desde CDN sin sobrecargar el repositorio Git con archivos binarios pesados.",
-          como: "Autenticación con API Key/Secret hacia el endpoint /image/upload de Cloudinary, obtención del secure_url e incrustación visual en la tarjeta de la actividad.",
-          artifacts: [
-            {
-              kind: "image",
-              title: "Imagen Vinculada (Cloudinary)",
-              file: "ifuyrke7b2gipjlt7eh4.jpg",
-              href: "https://res.cloudinary.com/mlvmgajq/image/upload/v1795874465/ifuyrke7b2gipjlt7eh4.jpg"
-            }
-          ],
-          actions: [
-            {
-              label: "Abrir Imagen en Cloudinary",
-              href: "https://res.cloudinary.com/mlvmgajq/image/upload/v1795874465/ifuyrke7b2gipjlt7eh4.jpg",
-              icon: "external",
-              type: "main"
-            }
-          ]
         }
       ]
     };
@@ -1433,12 +1407,6 @@
     }
 
     function renderArtifactPreview(art) {
-      if (art.kind === "image") {
-        return `
-          <div style="width:100%; height:132px; border-radius:10px; overflow:hidden; background-color:var(--surface-alt);">
-            <img src="${art.href}" alt="${art.title}" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block;" />
-          </div>`;
-      }
       if (art.kind === "html") {
         return `
           <div class="preview-html" aria-hidden="true">
