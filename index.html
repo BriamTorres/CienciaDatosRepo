@@ -1107,11 +1107,11 @@
               <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
             </svg>
           </div>
-          <span class="hub-count">03 SESIONES</span>
+          <span class="hub-count">04 SESIONES</span>
         </div>
         <div class="hub-body">
           <h2 class="hub-title">Clases</h2>
-          <p class="hub-desc">Sesiones prácticas, protocolos de limpieza, perfilado de datos y pipelines reproducibles
+          <p class="hub-desc">Sesiones prácticas, protocolos de limpieza, SQL, perfilado de datos y pipelines reproducibles
             en R y Python.</p>
         </div>
         <span class="hub-cta">
@@ -1135,12 +1135,12 @@
               <path d="M7 16h10" />
             </svg>
           </div>
-          <span class="hub-count">03 TALLERES</span>
+          <span class="hub-count">05 TALLERES</span>
         </div>
         <div class="hub-body">
           <h2 class="hub-title">Actividades</h2>
-          <p class="hub-desc">Talleres evaluativos, análisis exploratorios (EDA), preparación para ML y analítica
-            académica con SQL.</p>
+          <p class="hub-desc">Talleres evaluativos, análisis exploratorios (EDA), preparación para ML, analítica
+            académica con SQL y modelos predictivos en salud.</p>
         </div>
         <span class="hub-cta">
           Explorar actividades
@@ -1233,6 +1233,23 @@
           actions: [
             { label: "Carpeta GitHub", href: "https://github.com/BriamTorres/CienciaDatosRepo/tree/main/Clase3", icon: "folder", type: "default" }
           ]
+        },
+        {
+          code: "CLASE 04",
+          title: "Analítica Clínica con PostgreSQL (Neon) y Machine Learning",
+          topic: "Extracción SQL en la nube, modelado predictivo y arquitectura de despliegue",
+          tags: ["PostgreSQL", "Neon", "Python"],
+          meta: "Sesión guiada · Base de datos clínica neondb (6 tablas relacionales)",
+          que: "Cuaderno guía del flujo completo desde la conexión segura a PostgreSQL en Neon (DATABASE_URL_ESTUDIANTE) y exploración de 6 tablas clínicas hasta la preparación de datos y entrenamiento de modelos.",
+          porQueParaQue: "Integrar bases de datos relacionales en la nube con flujos de Machine Learning en Python para construir soluciones analíticas reproducibles en el sector salud.",
+          como: "Mediante consultas SQL con SQLAlchemy/Pandas sobre el modelo relacional clínico (especialidades, consultorios, médicos, pacientes, citas e historiales) y notebooks reproducibles.",
+          artifacts: [
+            { kind: "colab", title: "Ejecutar en la Nube", file: "Google Colab", href: "https://colab.research.google.com/github/BriamTorres/CienciaDatosRepo/blob/main/Clase4/taller-analitica-salud/taller_salud.ipynb" }
+          ],
+          actions: [
+            { label: "Notebook (.ipynb)", href: "Clase4/taller-analitica-salud/taller_salud.ipynb", icon: "download", download: true, type: "default" },
+            { label: "Carpeta GitHub", href: "https://github.com/BriamTorres/CienciaDatosRepo/tree/main/Clase4", icon: "folder", type: "default" }
+          ]
         }
       ],
       actividades: [
@@ -1298,6 +1315,48 @@
             { label: "Notebook (.ipynb)", href: "Actividad3/Taller_SQL_IA.ipynb", icon: "download", download: true, type: "default" },
             { label: "Base de Datos (.db)", href: "Actividad3/university.db", icon: "database", download: true, type: "default" },
             { label: "Carpeta GitHub", href: "https://github.com/BriamTorres/CienciaDatosRepo/tree/main/Actividad3", icon: "folder", type: "default" }
+          ]
+        },
+        {
+          code: "ACTIVIDAD 04",
+          title: "Plataforma de Inteligencia Clínica y Predicciones en Salud",
+          topic: "Analítica sobre PostgreSQL (Neon), 3 modelos ML (.joblib) y app Streamlit",
+          tags: ["PostgreSQL", "Streamlit", "Scikit-Learn"],
+          meta: "Taller de Analítica en Salud · Base de datos clínica neondb (6 tablas)",
+          que: "Solución end-to-end con extracción SQL en Neon, entrenamiento de tres modelos predictivos serializados (cancelación de citas, clasificador de riesgo de paciente y calculadora de costos) y panel interactivo en Streamlit.",
+          porQueParaQue: "Apoyar la gestión operativa y clínica mediante monitoreo de citas en vivo, alertas tempranas de inasistencia o riesgo del paciente y estimación financiera de consultas.",
+          como: "Conectando Python/SQLAlchemy a PostgreSQL en Neon, entrenando y exportando los artefactos (.joblib) desde taller_salud.ipynb y sirviendo los 4 módulos en app.py con Streamlit.",
+          artifacts: [
+            { kind: "colab", title: "Ejecutar en la Nube", file: "Google Colab", href: "https://colab.research.google.com/github/BriamTorres/CienciaDatosRepo/blob/main/TallerAnaliticaSalud/taller_salud.ipynb" }
+          ],
+          actions: [
+            { label: "App Streamlit (app.py)", href: "TallerAnaliticaSalud/app.py", icon: "code", type: "main" },
+            { label: "Notebook (.ipynb)", href: "TallerAnaliticaSalud/taller_salud.ipynb", icon: "download", download: true, type: "default" },
+            { label: "Diagrama ERD (.png)", href: "TallerAnaliticaSalud/erd_modelo_referencia.png", icon: "database", type: "default" },
+            { label: "README (.md)", href: "TallerAnaliticaSalud/README.md", icon: "file", type: "default" },
+            { label: "Dependencias (.txt)", href: "TallerAnaliticaSalud/requirements.txt", icon: "file", type: "default" },
+            { label: "Carpeta GitHub", href: "https://github.com/BriamTorres/CienciaDatosRepo/tree/main/TallerAnaliticaSalud", icon: "folder", type: "default" }
+          ]
+        },
+        {
+          code: "ACTIVIDAD 05",
+          title: "Planificador de Agenda Médica (Regresión de Duración)",
+          topic: "Comparativa ElasticNet, KNN y HistGradientBoosting + despliegue Streamlit",
+          tags: ["Regresión ML", "Streamlit", "Grupo 6"],
+          meta: "Taller Práctico ML y Toma de Decisiones en Salud · Grupo 6 | PostgreSQL Neon",
+          que: "Pipeline de regresión sin Data Leakage sobre 7 variables clínicas para estimar la duración real de consulta (min), comparando ElasticNet, KNeighborsRegressor y HistGradientBoostingRegressor (mejor R² = 0.8212, RMSE = 4.18 min).",
+          porQueParaQue: "Personalizar los bloques de agenda médica según la complejidad del paciente y del profesional para reducir retrasos en cadena y optimizar la capacidad instalada.",
+          como: "Cruce SQL de 5 tablas clínicas en Neon, encapsulamiento de preprocesamiento y modelos en Pipelines (.joblib), registro de métricas en JSON y app interactiva en Streamlit.",
+          artifacts: [
+            { kind: "colab", title: "Ejecutar en la Nube", file: "Google Colab", href: "https://colab.research.google.com/github/BriamTorres/CienciaDatosRepo/blob/main/TallerPracticoMachineLearningSalud/taller_salud.ipynb" },
+            { kind: "pdf", title: "Guía Oficial Taller ML", file: "Taller_ML_Toma_Decisiones_Salud_6_Grupos (2).pdf", href: "TallerPracticoMachineLearningSalud/Taller_ML_Toma_Decisiones_Salud_6_Grupos (2).pdf" }
+          ],
+          actions: [
+            { label: "App Streamlit (app.py)", href: "TallerPracticoMachineLearningSalud/app.py", icon: "code", type: "main" },
+            { label: "Notebook (.ipynb)", href: "TallerPracticoMachineLearningSalud/taller_salud.ipynb", icon: "download", download: true, type: "default" },
+            { label: "Métricas (.json)", href: "TallerPracticoMachineLearningSalud/metricas_modelos.json", icon: "file", type: "default" },
+            { label: "Dependencias (.txt)", href: "TallerPracticoMachineLearningSalud/requirements.txt", icon: "file", type: "default" },
+            { label: "Carpeta GitHub", href: "https://github.com/BriamTorres/CienciaDatosRepo/tree/main/TallerPracticoMachineLearningSalud", icon: "folder", type: "default" }
           ]
         }
       ]
