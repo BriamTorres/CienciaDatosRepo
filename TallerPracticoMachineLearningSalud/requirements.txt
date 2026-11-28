@@ -1,0 +1,9 @@
+psycopg2-binary
+sqlalchemy
+python-dotenv
+pandas
+numpy
+scikit-learn
+joblib
+streamlit
+ipykernel

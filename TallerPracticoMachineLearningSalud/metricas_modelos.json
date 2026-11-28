@@ -1,0 +1,23 @@
+[
+  {
+    "Modelo": "ElasticNet",
+    "RMSE (min)": 7.7381,
+    "MAE (min)": 6.4827,
+    "R2": 0.3878,
+    "Archivo": "modelo_elasticnet.joblib"
+  },
+  {
+    "Modelo": "KNeighborsRegressor",
+    "RMSE (min)": 7.9228,
+    "MAE (min)": 6.8426,
+    "R2": 0.3582,
+    "Archivo": "modelo_knn.joblib"
+  },
+  {
+    "Modelo": "HistGradientBoostingRegressor",
+    "RMSE (min)": 4.1819,
+    "MAE (min)": 3.4032,
+    "R2": 0.8212,
+    "Archivo": "modelo_histgb.joblib"
+  }
+]
