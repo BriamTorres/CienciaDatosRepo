@@ -1,9 +1,11 @@
+from pathlib import Path
 import streamlit as st
 import joblib
 import pandas as pd
 
 # Cargar modelo y pre-procesamiento
-artifact = joblib.load('modelo_taller.joblib')
+MODEL_PATH = Path(__file__).resolve().parent / 'modelo_taller.joblib'
+artifact = joblib.load(MODEL_PATH)
 model = artifact['model']
 scaler = artifact['scaler']
 encoder_columns = artifact['encoder_columns']

@@ -5,6 +5,7 @@ el pipeline entrenado en Taller_ML_no_supervisado..ipynb.
 """
 
 # Librerías estándar y de ciencia de datos
+from pathlib import Path
 import joblib  # Para cargar el diccionario con los modelos y escaladores serializados
 import numpy as np  # Para operaciones numéricas y manejo de valores nulos (np.nan)
 import pandas as pd  # Para manipulación tabular de los documentos extraídos de MongoDB
@@ -29,7 +30,7 @@ st.set_page_config(
 MONGO_URI = "mongodb+srv://estudiante_taller:claseIA@cluster0.wrt7oj0.mongodb.net/"
 DB_NAME = "ecommerce_taller"
 COLLECTION_NAME = "ordenes"
-MODEL_PATH = "modelo_no_supervisado.joblib"  # Archivo generado por el notebook
+MODEL_PATH = str(Path(__file__).resolve().parent / "modelo_no_supervisado.joblib")  # Archivo generado por el notebook
 
 
 # ==============================================================================
