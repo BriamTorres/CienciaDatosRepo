@@ -220,10 +220,10 @@
       font-weight: 600;
     }
 
-    /* DOS TARJETAS PRINCIPALES */
+    /* TRES TARJETAS PRINCIPALES */
     .hub-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.5rem;
       transition: all 0.55s var(--ease-spring);
     }
@@ -1096,7 +1096,7 @@
       </div>
     </div>
 
-    <!-- DOS TARJETAS PRINCIPALES -->
+    <!-- TRES TARJETAS PRINCIPALES -->
     <section class="hub-grid" aria-label="Categorías del repositorio">
       <button type="button" class="hub-card" data-category="clases" id="card-clases">
         <div class="hub-top">
@@ -1135,15 +1135,42 @@
               <path d="M7 16h10" />
             </svg>
           </div>
-          <span class="hub-count">06 TALLERES</span>
+          <span class="hub-count">03 ACTIVIDADES</span>
         </div>
         <div class="hub-body">
           <h2 class="hub-title">Actividades</h2>
-          <p class="hub-desc">Talleres evaluativos, análisis exploratorios (EDA), preparación para ML, analítica
-            académica con SQL y modelos predictivos en salud.</p>
+          <p class="hub-desc">Análisis exploratorios (EDA), preparación de datos para ML y analítica académica con SQL y
+            auditoría Text-to-SQL.</p>
         </div>
         <span class="hub-cta">
           Explorar actividades
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </span>
+      </button>
+
+      <button type="button" class="hub-card" data-category="talleres" id="card-talleres">
+        <div class="hub-top">
+          <div class="hub-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+              <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+              <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+            </svg>
+          </div>
+          <span class="hub-count">03 TALLERES</span>
+        </div>
+        <div class="hub-body">
+          <h2 class="hub-title">Talleres</h2>
+          <p class="hub-desc">Talleres aplicados de analítica clínica con PostgreSQL (Neon), modelos predictivos en
+            salud y despliegue en Streamlit.</p>
+        </div>
+        <span class="hub-cta">
+          Explorar talleres
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 12h14" />
@@ -1316,9 +1343,11 @@
             { label: "Base de Datos (.db)", href: "Actividad3/university.db", icon: "database", download: true, type: "default" },
             { label: "Carpeta GitHub", href: "https://github.com/BriamTorres/CienciaDatosRepo/tree/main/Actividad3", icon: "folder", type: "default" }
           ]
-        },
+        }
+      ],
+      talleres: [
         {
-          code: "ACTIVIDAD 04",
+          code: "ANALÍTICA CLÍNICA",
           title: "Plataforma de Inteligencia Clínica y Predicciones en Salud",
           topic: "Analítica sobre PostgreSQL (Neon), 3 modelos ML (.joblib) y app Streamlit",
           tags: ["PostgreSQL", "Streamlit", "Scikit-Learn"],
@@ -1339,7 +1368,7 @@
           ]
         },
         {
-          code: "ACTIVIDAD 05",
+          code: "AGENDA MÉDICA",
           title: "Planificador de Agenda Médica (Regresión de Duración)",
           topic: "Comparativa ElasticNet, KNN y HistGradientBoosting + despliegue Streamlit",
           tags: ["Regresión ML", "Streamlit", "Grupo 6"],
@@ -1360,7 +1389,7 @@
           ]
         },
         {
-          code: "ACTIVIDAD 06",
+          code: "CONSULTA MÉDICA",
           title: "Estimación de Duración de Consulta Médica (Taller Grupo 6)",
           topic: "Regresión de Agenda Clínica en PostgreSQL (Neon), ML (.joblib) y Streamlit Cloud",
           tags: ["Regresión ML", "Streamlit Cloud", "Grupo 6"],
