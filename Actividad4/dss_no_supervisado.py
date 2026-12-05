@@ -400,10 +400,30 @@ with tab4:
         cluster_pred = int(kmeans.predict(datos_scaled)[0])
         anom_pred = int(iso_forest.predict(datos_scaled)[0])
 
+        # Capa 1 (Guardrails): detección de valores fuera de rango histórico o inconsistentes
+        alertas_reglas = []
+        max_total_hist = float(df_analisis["total_orden"].max())
+        max_entrega_hist = float(df_analisis["tiempo_entrega_dias"].max())
+        max_items_hist = int(df_analisis["cantidad_items"].max())
+        precio_prom_item = total_in / max(items_in, 1)
+
+        if total_in <= 0 or total_in > max_total_hist:
+            alertas_reglas.append(f"Monto fuera de rango histórico (${total_in:,.2f} vs máx ${max_total_hist:,.2f})")
+        if entrega_in < 0 or entrega_in > max_entrega_hist:
+            alertas_reglas.append(f"Tiempo de entrega fuera de rango ({entrega_in:.0f} días vs máx {max_entrega_hist:.0f} días)")
+        if items_in > max_items_hist:
+            alertas_reglas.append(f"Cantidad de ítems fuera de rango ({items_in} vs máx histórico {max_items_hist})")
+        if precio_prom_item < 15.0:
+            alertas_reglas.append(f"Precio promedio por ítem sospechosamente bajo (${precio_prom_item:,.2f}/ítem)")
+
+        es_atipica = (anom_pred == -1) or (len(alertas_reglas) > 0)
+
         r1, r2 = st.columns(2)
         r1.success(f"**Segmento Asignado:** {etiquetas_negocio.get(cluster_pred, f'Clúster {cluster_pred}')}")
-        if anom_pred == -1:
+        if es_atipica:
             r2.error("**Estado de Anomalía:** 🚨 ATÍPICA (Requiere revisión)")
+            motivos_txt = " | ".join(alertas_reglas) if alertas_reglas else "Patrón multivariado atípico detectado por IsolationForest"
+            st.warning(f"**Motivo de alerta:** {motivos_txt}")
             st.warning("**Protocolo Operativo:** Retener despacho automático, validar facturación/fraude y confirmar disponibilidad logística.")
         else:
             r2.info("**Estado de Anomalía:** ✅ NORMAL")
