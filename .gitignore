@@ -18,6 +18,11 @@
 # renv/library/
 # renv/python/
 
+# Entornos virtuales y caché de Python
+.venv/
+__pycache__/
+*.pyc
+
 # Datos pesados o sensibles (descomentar si aplica)
 # data/raw/*.csv
 # data/raw/*.xlsx
