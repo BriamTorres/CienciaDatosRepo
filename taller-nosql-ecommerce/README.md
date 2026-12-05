@@ -8,9 +8,9 @@ Este repositorio contiene el material completo para desarrollar la ruta de traba
 ## 🔗 Enlaces de Entregables (Despliegue Web)
 
 ### 👤 Fase 1: Talleres Individuales
-* **Taller 1 (Consultas NoSQL):** [`taller_consultas.mongodb.js` en GitHub](https://github.com/BriamTorres/CienciaDatosRepo/blob/main/Actividad4/taller_consultas.mongodb.js)
-* **Taller 2 (Modelos Supervisados - HTML):** [GitHub Pages — `Taller_nosql.html`](https://briamtorres.github.io/CienciaDatosRepo/Actividad4/Taller_nosql.html)
-* **Taller 3 (Modelos No Supervisados - HTML):** [GitHub Pages — `Taller_ML_no_supervisado.html`](https://briamtorres.github.io/CienciaDatosRepo/Actividad4/Taller_ML_no_supervisado.html)
+* **Taller 1 (Consultas NoSQL)**
+* **Taller 2 (Modelos Supervisados - HTML)**
+* **Taller 3 (Modelos No Supervisados - HTML)**
 
 ### 👥 Fase 2: Proyecto Grupal (Actividad 4)
 * **📓 Notebook Grupal en formato HTML (GitHub Pages)**
