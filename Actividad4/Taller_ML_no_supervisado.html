@@ -8971,6 +8971,7 @@ Name: count, dtype: int64
 <li><strong>Segmentación K-Means (<code>k = 4</code>):</strong> Las órdenes quedaron agrupadas en cuatro clústeres operativos de <strong>291</strong>, <strong>518</strong>, <strong>403</strong> y <strong>288</strong> órdenes, diferenciados por ticket promedio, volumen de ítems y tiempos de entrega.</li>
 <li><strong>Detección de Anomalías (<code>IsolationForest</code>, <code>contamination=0.05</code>):</strong> Se identificaron <strong>1,425 órdenes normales (95.0%)</strong> y <strong>75 órdenes atípicas (5.0%)</strong> con desviaciones significativas en monto o días de entrega.</li>
 <li><strong>Proyección PCA y DSS:</strong> La reducción a 2 componentes principales permitió visualizar la separación de segmentos y anomalías; todo el pipeline quedó persistido en <code>modelo_no_supervisado.joblib</code> y articulado en el DSS de 4 pestañas (<code>dss_no_supervisado.py</code>).</li>
+<li><strong>Despliegue DSS en vivo:</strong> La aplicación interactiva quedó desplegada en <a href="https://taller4ecommercenosupervizado.streamlit.app/">https://taller4ecommercenosupervizado.streamlit.app/</a>.</li>
 </ul>
 </div>
 </div>
