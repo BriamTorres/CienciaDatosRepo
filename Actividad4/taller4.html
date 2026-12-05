@@ -160,15 +160,15 @@
       margin-top: auto;
       text-align: left;
       border-top: 2px solid var(--color-primary);
-      padding-top: 1.15rem;
+      padding-top: 1.25rem;
       font-size: 8.8pt;
-      line-height: 1.52;
+      line-height: 1.55;
     }
 
     .cover-author-note-title {
       font-weight: bold;
       text-align: center;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.75rem;
       font-size: 9.5pt;
       color: var(--color-primary);
       text-transform: uppercase;
@@ -176,8 +176,41 @@
     }
 
     .cover-author-note p {
-      margin-bottom: 0.42rem;
+      margin-bottom: 0.75rem;
       text-align: justify;
+    }
+
+    .author-links-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .author-links-list li {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding-left: 0.75rem;
+      border-left: 2px solid var(--color-border-mid);
+    }
+
+    .author-link-label {
+      font-family: var(--font-sans);
+      font-size: 8.2pt;
+      font-weight: 700;
+      color: var(--color-text-main);
+    }
+
+    .author-links-list a.apa-link {
+      font-family: var(--font-mono);
+      font-size: 7.8pt;
+      font-weight: 500;
+      word-break: normal;
+      overflow-wrap: anywhere;
+      width: fit-content;
     }
 
     /* ENLACES Y CÓDIGO */
@@ -366,30 +399,36 @@
           la base de datos <code>ecommerce_taller</code> alojada en MongoDB Atlas. Todo el código fuente, cuadernos y
           resultados públicos se encuentran publicados en el repositorio personal del autor:
         </p>
-        <p>
-          <strong>Repositorio GitHub (Actividad 4):</strong>
-          <a class="apa-link" href="https://github.com/BriamTorres/CienciaDatosRepo/tree/main/Actividad4" target="_blank" rel="noopener">https://github.com/BriamTorres/CienciaDatosRepo/tree/main/Actividad4</a>
-        </p>
-        <p>
-          <strong>Taller 1 (Consultas NoSQL en GitHub):</strong>
-          <a class="apa-link" href="https://github.com/BriamTorres/CienciaDatosRepo/blob/main/Actividad4/taller_consultas.mongodb.js" target="_blank" rel="noopener">https://github.com/BriamTorres/CienciaDatosRepo/blob/main/Actividad4/taller_consultas.mongodb.js</a>
-        </p>
-        <p>
-          <strong>Taller 2 (Modelos Supervisados — HTML GitHub Pages):</strong>
-          <a class="apa-link" href="https://briamtorres.github.io/CienciaDatosRepo/Actividad4/Taller_nosql.html" target="_blank" rel="noopener">https://briamtorres.github.io/CienciaDatosRepo/Actividad4/Taller_nosql.html</a>
-          | <strong>Colab:</strong>
-          <a class="apa-link" href="https://colab.research.google.com/github/BriamTorres/CienciaDatosRepo/blob/main/Actividad4/Taller_nosql.ipynb" target="_blank" rel="noopener">https://colab.research.google.com/github/BriamTorres/CienciaDatosRepo/blob/main/Actividad4/Taller_nosql.ipynb</a>
-        </p>
-        <p>
-          <strong>Taller 3 (Modelos No Supervisados — HTML GitHub Pages):</strong>
-          <a class="apa-link" href="https://briamtorres.github.io/CienciaDatosRepo/Actividad4/Taller_ML_no_supervisado.html" target="_blank" rel="noopener">https://briamtorres.github.io/CienciaDatosRepo/Actividad4/Taller_ML_no_supervisado.html</a>
-          | <strong>Colab:</strong>
-          <a class="apa-link" href="https://colab.research.google.com/github/BriamTorres/CienciaDatosRepo/blob/main/Actividad4/Taller_ML_no_supervisado..ipynb" target="_blank" rel="noopener">https://colab.research.google.com/github/BriamTorres/CienciaDatosRepo/blob/main/Actividad4/Taller_ML_no_supervisado..ipynb</a>
-        </p>
-        <p>
-          <strong>Aplicación Interactiva (Streamlit Cloud):</strong>
-          <a class="apa-link" href="https://taller4ecommerce.streamlit.app/" target="_blank" rel="noopener">https://taller4ecommerce.streamlit.app/</a>
-        </p>
+        <ul class="author-links-list">
+          <li>
+            <span class="author-link-label">Repositorio GitHub (Actividad 4)</span>
+            <a class="apa-link" href="https://github.com/BriamTorres/CienciaDatosRepo/tree/main/Actividad4" target="_blank" rel="noopener">https://github.com/BriamTorres/CienciaDatosRepo/tree/main/Actividad4</a>
+          </li>
+          <li>
+            <span class="author-link-label">Taller 1 — Consultas NoSQL en GitHub</span>
+            <a class="apa-link" href="https://github.com/BriamTorres/CienciaDatosRepo/blob/main/Actividad4/taller_consultas.mongodb.js" target="_blank" rel="noopener">https://github.com/BriamTorres/CienciaDatosRepo/blob/main/Actividad4/taller_consultas.mongodb.js</a>
+          </li>
+          <li>
+            <span class="author-link-label">Taller 2 — Modelos Supervisados (GitHub Pages HTML)</span>
+            <a class="apa-link" href="https://briamtorres.github.io/CienciaDatosRepo/Actividad4/Taller_nosql.html" target="_blank" rel="noopener">https://briamtorres.github.io/CienciaDatosRepo/Actividad4/Taller_nosql.html</a>
+          </li>
+          <li>
+            <span class="author-link-label">Taller 2 — Cuaderno en Google Colab</span>
+            <a class="apa-link" href="https://colab.research.google.com/github/BriamTorres/CienciaDatosRepo/blob/main/Actividad4/Taller_nosql.ipynb" target="_blank" rel="noopener">https://colab.research.google.com/github/BriamTorres/CienciaDatosRepo/blob/main/Actividad4/Taller_nosql.ipynb</a>
+          </li>
+          <li>
+            <span class="author-link-label">Taller 3 — Modelos No Supervisados (GitHub Pages HTML)</span>
+            <a class="apa-link" href="https://briamtorres.github.io/CienciaDatosRepo/Actividad4/Taller_ML_no_supervisado.html" target="_blank" rel="noopener">https://briamtorres.github.io/CienciaDatosRepo/Actividad4/Taller_ML_no_supervisado.html</a>
+          </li>
+          <li>
+            <span class="author-link-label">Taller 3 — Cuaderno en Google Colab</span>
+            <a class="apa-link" href="https://colab.research.google.com/github/BriamTorres/CienciaDatosRepo/blob/main/Actividad4/Taller_ML_no_supervisado..ipynb" target="_blank" rel="noopener">https://colab.research.google.com/github/BriamTorres/CienciaDatosRepo/blob/main/Actividad4/Taller_ML_no_supervisado..ipynb</a>
+          </li>
+          <li>
+            <span class="author-link-label">Aplicación Web Interactiva (Streamlit Cloud)</span>
+            <a class="apa-link" href="https://taller4ecommerce.streamlit.app/" target="_blank" rel="noopener">https://taller4ecommerce.streamlit.app/</a>
+          </li>
+        </ul>
       </div>
     </section>
 

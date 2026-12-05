@@ -7802,7 +7802,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Taller-Integral-de-Ciencia-de-Datos-con-MongoDB-Atlas">Taller Integral de Ciencia de Datos con MongoDB Atlas<a class="anchor-link" href="#Taller-Integral-de-Ciencia-de-Datos-con-MongoDB-Atlas">¶</a></h1><h2 id="Este-notebook-gu%C3%ADa-a-los-estudiantes-a-conectar,-explorar,-consultar,-preparar-datos,-entrenar-modelos-y-desplegarlos-usando-un-cl%C3%BAster-de-MongoDB-Atlas-de-solo-lectura.-Cada-secci%C3%B3n-contiene-explicaciones-y-bloques-de-c%C3%B3digo-ejecutables.">Este notebook guía a los estudiantes a conectar, explorar, consultar, preparar datos, entrenar modelos y desplegarlos usando un clúster de MongoDB Atlas de solo lectura. Cada sección contiene explicaciones y bloques de código ejecutables.<a class="anchor-link" href="#Este-notebook-gu%C3%ADa-a-los-estudiantes-a-conectar,-explorar,-consultar,-preparar-datos,-entrenar-modelos-y-desplegarlos-usando-un-cl%C3%BAster-de-MongoDB-Atlas-de-solo-lectura.-Cada-secci%C3%B3n-contiene-explicaciones-y-bloques-de-c%C3%B3digo-ejecutables.">¶</a></h2>
+<h1 id="Taller-2:-Modelos-de-Aprendizaje-Supervisado-sobre-MongoDB-Atlas">Taller 2: Modelos de Aprendizaje Supervisado sobre MongoDB Atlas<a class="anchor-link" href="#Taller-2:-Modelos-de-Aprendizaje-Supervisado-sobre-MongoDB-Atlas">¶</a></h1><p><strong>Autor:</strong> Briam Stiven Torres | <strong>Docente:</strong> Jairo Enrique Alba Talero | <strong>Asignatura:</strong> Ciencia de Datos y Aprendizaje Automático para la Toma de Decisiones</p>
+<h2 id="En-este-cuaderno-se-desarrolla-el-flujo-completo-de-extracci%C3%B3n-desde-MongoDB-Atlas-(ecommerce_taller.ordenes),-an%C3%A1lisis-exploratorio-de-datos-(EDA),-entrenamiento-y-comparaci%C3%B3n-de-modelos-supervisados-multiclase,-y-despliegue-de-la-aplicaci%C3%B3n-predictiva-en-Streamlit.">En este cuaderno se desarrolla el flujo completo de extracción desde MongoDB Atlas (<code>ecommerce_taller.ordenes</code>), análisis exploratorio de datos (EDA), entrenamiento y comparación de modelos supervisados multiclase, y despliegue de la aplicación predictiva en Streamlit.<a class="anchor-link" href="#En-este-cuaderno-se-desarrolla-el-flujo-completo-de-extracci%C3%B3n-desde-MongoDB-Atlas-(ecommerce_taller.ordenes),-an%C3%A1lisis-exploratorio-de-datos-(EDA),-entrenamiento-y-comparaci%C3%B3n-de-modelos-supervisados-multiclase,-y-despliegue-de-la-aplicaci%C3%B3n-predictiva-en-Streamlit.">¶</a></h2>
 </div>
 </div>
 </div>
@@ -7904,8 +7905,7 @@ Colección elegida: ordenes
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="a)-Consulta-b%C3%A1sica-con-filtro-y-proyecci%C3%B3n">a) Consulta básica con filtro y proyección<a class="anchor-link" href="#a)-Consulta-b%C3%A1sica-con-filtro-y-proyecci%C3%B3n">¶</a></h3><p>Obtiene los primeros 5 documentos mostrando solo algunos campos relevantes.</p>
-<h1 id="TODO:-Cambia-el-filtro-y-la-proyecci%C3%B3n-para-explorar-otros-campos.">TODO: Cambia el filtro y la proyección para explorar otros campos.<a class="anchor-link" href="#TODO:-Cambia-el-filtro-y-la-proyecci%C3%B3n-para-explorar-otros-campos.">¶</a></h1>
+<p>Consulta de inspección inicial sobre <code>ordenes</code> proyectando <code>estado</code>, <code>total_orden</code> y <code>tiempo_entrega_dias</code>.</p>
 </div>
 </div>
 </div>
@@ -7950,8 +7950,7 @@ Colección elegida: ordenes
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="b)-Consulta-con-operadores-l%C3%B3gicos/comparaci%C3%B3n">b) Consulta con operadores lógicos/comparación<a class="anchor-link" href="#b)-Consulta-con-operadores-l%C3%B3gicos/comparaci%C3%B3n">¶</a></h3><p>Documentos donde el tiempo de entrega es mayor a 7 días y el estado está entre 'Entregada' o 'Cancelada'.</p>
-<h1 id="TODO:-Modifica-la-consulta-usando-$lt,-$regex-u-otros-operadores.">TODO: Modifica la consulta usando $lt, $regex u otros operadores.<a class="anchor-link" href="#TODO:-Modifica-la-consulta-usando-$lt,-$regex-u-otros-operadores.">¶</a></h1>
+<p>Filtro compuesto sobre órdenes con tiempo de entrega superior a 7 días y estado <code>'Entregada'</code> o <code>'Cancelada'</code>.</p>
 </div>
 </div>
 </div>
@@ -8002,8 +8001,7 @@ Colección elegida: ordenes
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="c)-Pipeline-de-agregaci%C3%B3n">c) Pipeline de agregación<a class="anchor-link" href="#c)-Pipeline-de-agregaci%C3%B3n">¶</a></h3><p>Agrupa por estado, cuenta y calcula promedio del total de la orden.</p>
-<h1 id="TODO:-Ajusta-el-pipeline-para-calcular-otras-m%C3%A9tricas-relevantes.">TODO: Ajusta el pipeline para calcular otras métricas relevantes.<a class="anchor-link" href="#TODO:-Ajusta-el-pipeline-para-calcular-otras-m%C3%A9tricas-relevantes.">¶</a></h1>
+<p>Pipeline de agregación por <code>estado</code> para calcular volumen de órdenes y ticket promedio.</p>
 </div>
 </div>
 </div>
@@ -8054,8 +8052,7 @@ Colección elegida: ordenes
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="d)-Convertir-resultados-a-DataFrame">d) Convertir resultados a DataFrame<a class="anchor-link" href="#d)-Convertir-resultados-a-DataFrame">¶</a></h3><p>Transforma la lista de resultados del punto b a un DataFrame de pandas.</p>
-<h1 id="TODO:-Realiza-EDA-sobre-el-DataFrame-creado.">TODO: Realiza EDA sobre el DataFrame creado.<a class="anchor-link" href="#TODO:-Realiza-EDA-sobre-el-DataFrame-creado.">¶</a></h1>
+<p>Conversión de los resultados de consulta a un <code>DataFrame</code> de <code>pandas</code> para su inspección tabular.</p>
 </div>
 </div>
 </div>
@@ -8246,7 +8243,7 @@ Filas después de eliminar duplicados: 1500
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="TODO:-Ejercicio-para-el-estudiante-%E2%80%93-Realiza-un-an%C3%A1lisis-exploratorio-adicional-(histogramas,-correlaciones,-etc.).">TODO: Ejercicio para el estudiante – Realiza un análisis exploratorio adicional (histogramas, correlaciones, etc.).<a class="anchor-link" href="#TODO:-Ejercicio-para-el-estudiante-%E2%80%93-Realiza-un-an%C3%A1lisis-exploratorio-adicional-(histogramas,-correlaciones,-etc.).">¶</a></h1>
+<h3 id="An%C3%A1lisis-Exploratorio-Adicional-(EDA)">Análisis Exploratorio Adicional (EDA)<a class="anchor-link" href="#An%C3%A1lisis-Exploratorio-Adicional-(EDA)">¶</a></h3><p>Se generaron histogramas de <code>total_orden</code> y <code>tiempo_entrega_dias</code>, la distribución de la variable objetivo <code>estado</code> y la matriz de correlación de variables numéricas para verificar relaciones lineales antes del modelado.</p>
 </div>
 </div>
 </div>
@@ -8417,7 +8414,7 @@ LogisticRegression: Accuracy=0.340, F1=0.338
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="TODO:-Ejercicio-para-el-estudiante-%E2%80%93-Probar-otro-modelo-(ej.-GradientBoosting)-o-ajustar-hiperpar%C3%A1metros-de-RandomForest.">TODO: Ejercicio para el estudiante – Probar otro modelo (ej. GradientBoosting) o ajustar hiperparámetros de RandomForest.<a class="anchor-link" href="#TODO:-Ejercicio-para-el-estudiante-%E2%80%93-Probar-otro-modelo-(ej.-GradientBoosting)-o-ajustar-hiperpar%C3%A1metros-de-RandomForest.">¶</a></h1>
+<h3 id="Comparativa-Adicional-con-GradientBoostingClassifier">Comparativa Adicional con GradientBoostingClassifier<a class="anchor-link" href="#Comparativa-Adicional-con-GradientBoostingClassifier">¶</a></h3><p>Además de <code>RandomForestClassifier</code> y <code>LogisticRegression</code>, se entrenó un <code>GradientBoostingClassifier</code> (<code>n_estimators=150</code>, <code>learning_rate=0.05</code>, <code>max_depth=4</code>) para comparar su desempeño frente a los modelos base y serializar el mejor clasificador en <code>modelo_taller.joblib</code>.</p>
 </div>
 </div>
 </div>
@@ -8566,7 +8563,7 @@ modelo_taller.joblib actualizado con el mejor modelo.
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="TODO:-Ejercicio-para-el-estudiante-%E2%80%93-Personalizar-el-t%C3%ADtulo-de-la-app-y-mostrar-probabilidades-con-predict_proba.">TODO: Ejercicio para el estudiante – Personalizar el título de la app y mostrar probabilidades con <code>predict_proba</code>.<a class="anchor-link" href="#TODO:-Ejercicio-para-el-estudiante-%E2%80%93-Personalizar-el-t%C3%ADtulo-de-la-app-y-mostrar-probabilidades-con-predict_proba.">¶</a></h1>
+<p>La aplicación <code>app.py</code> se personalizó con el título <em>Predicción Inteligente del Estado de Órdenes (E-Commerce)</em> e incorpora visualización de probabilidades por clase mediante <code>predict_proba</code>.</p>
 </div>
 </div>
 </div>
@@ -8577,11 +8574,17 @@ modelo_taller.joblib actualizado con el mejor modelo.
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Instrucciones-para-ejecutar-el-despliegue">Instrucciones para ejecutar el despliegue<a class="anchor-link" href="#Instrucciones-para-ejecutar-el-despliegue">¶</a></h3><div class="highlight"><pre><span></span><span class="c1"># En la terminal, estando en la carpeta del notebook</span>
-streamlit<span class="w"> </span>run<span class="w"> </span>app.py
-</pre></div>
-<hr/>
-<p>¡Listo! Ahora tienes un notebook completo que cubre todo el flujo de trabajo de Ciencia de Datos con MongoDB Atlas. Cada sección contiene <em>TODO</em> para que practiquen y profundicen.</p>
+<h2 id="6%EF%B8%8F%E2%83%A3-Resultados-y-Conclusiones">6️⃣ Resultados y Conclusiones<a class="anchor-link" href="#6%EF%B8%8F%E2%83%A3-Resultados-y-Conclusiones">¶</a></h2><ul>
+<li><strong>Extracción y preprocesamiento:</strong> Se procesaron los <strong>1,500 documentos</strong> de <code>ecommerce_taller.ordenes</code>, generando las variables <code>mes_orden</code>, <code>cantidad_items</code> y <code>tiene_resena</code>, junto con codificación One-Hot y escalado estándar (<code>StandardScaler</code>).</li>
+<li><strong>Comparativa de modelos supervisados:</strong><ul>
+<li><code>LogisticRegression</code>: <strong>Accuracy = 0.3400</strong>, <strong>F1-Score = 0.3377</strong> (mejor modelo global, serializado en <code>modelo_taller.joblib</code>).</li>
+<li><code>GradientBoostingClassifier</code>: <strong>Accuracy = 0.3167</strong>, <strong>F1-Score = 0.3151</strong>.</li>
+<li><code>RandomForestClassifier</code>: <strong>Accuracy = 0.2800</strong>, <strong>F1-Score = 0.2790</strong>.</li>
+</ul>
+</li>
+<li><strong>Conclusión:</strong> El desempeño cercano al azar (~33% para 3 clases balanceadas: <em>Entregada</em>, <em>Cancelada</em>, <em>Devuelta</em>) evidencia que las variables transaccionales básicas de la orden no explican por sí solas el estado final de entrega/cancelación, por lo que en escenarios productivos conviene enriquecer el dataset con historial del cliente, transportadora y tiempos reales de despacho.</li>
+<li><strong>Despliegue:</strong> La aplicación web quedó desplegada y operativa en <a href="https://taller4ecommerce.streamlit.app/">https://taller4ecommerce.streamlit.app/</a>.</li>
+</ul>
 </div>
 </div>
 </div>

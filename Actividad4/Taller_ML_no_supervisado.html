@@ -7802,7 +7802,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Taller-de-Machine-Learning-No-Supervisado:-Segmentaci%C3%B3n-y-Detecci%C3%B3n-de-Anomal%C3%ADas-en-E-Commerce">Taller de Machine Learning No Supervisado: Segmentación y Detección de Anomalías en E-Commerce<a class="anchor-link" href="#Taller-de-Machine-Learning-No-Supervisado:-Segmentaci%C3%B3n-y-Detecci%C3%B3n-de-Anomal%C3%ADas-en-E-Commerce">¶</a></h1><p><strong>Objetivo:</strong> Conectar con la base de datos MongoDB Atlas (<code>ecommerce_taller.ordenes</code>), aplicar técnicas de aprendizaje no supervisado (<strong>K-Means</strong>, <strong>Isolation Forest</strong> y <strong>PCA</strong>) para descubrir patrones ocultos en las órdenes, guardar los artefactos entrenados en <code>modelo_no_supervisado.joblib</code> y generar un <strong>Sistema de Soporte a la Toma de Decisiones (DSS)</strong> en Streamlit.</p>
+<h1 id="Taller-3:-Machine-Learning-No-Supervisado-%E2%80%94-Segmentaci%C3%B3n-y-Detecci%C3%B3n-de-Anomal%C3%ADas">Taller 3: Machine Learning No Supervisado — Segmentación y Detección de Anomalías<a class="anchor-link" href="#Taller-3:-Machine-Learning-No-Supervisado-%E2%80%94-Segmentaci%C3%B3n-y-Detecci%C3%B3n-de-Anomal%C3%ADas">¶</a></h1><p><strong>Autor:</strong> Briam Stiven Torres | <strong>Docente:</strong> Jairo Enrique Alba Talero | <strong>Asignatura:</strong> Ciencia de Datos y Aprendizaje Automático para la Toma de Decisiones</p>
+<p><strong>Objetivo:</strong> Conectar con MongoDB Atlas (<code>ecommerce_taller.ordenes</code>), aplicar técnicas de aprendizaje no supervisado (<strong>K-Means</strong>, <strong>Isolation Forest</strong> y <strong>PCA</strong>) sobre las 1,500 órdenes, serializar el pipeline en <code>modelo_no_supervisado.joblib</code> y construir el <strong>Sistema de Soporte a la Toma de Decisiones (DSS)</strong> en <code>dss_no_supervisado.py</code>.</p>
 </div>
 </div>
 </div>
@@ -8933,7 +8934,7 @@ Name: count, dtype: int64
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Writing dss_no_supervisado.py
+<pre>Overwriting dss_no_supervisado.py
 </pre>
 </div>
 </div>
@@ -8947,30 +8948,11 @@ Name: count, dtype: int64
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
-<h2 id="%F0%9F%9A%80-Gu%C3%ADa-Paso-a-Paso-para-Lanzar-el-DSS">🚀 Guía Paso a Paso para Lanzar el DSS<a class="anchor-link" href="#%F0%9F%9A%80-Gu%C3%ADa-Paso-a-Paso-para-Lanzar-el-DSS">¶</a></h2><p>Sigue estos pasos para poner en marcha la aplicación web interactiva en Streamlit:</p>
-<h3 id="1.-Prerrequisitos">1. Prerrequisitos<a class="anchor-link" href="#1.-Prerrequisitos">¶</a></h3><ul>
-<li>Asegúrate de haber ejecutado <strong>todas las celdas anteriores</strong> de este notebook en orden, verificando que se hayan creado en tu carpeta los archivos <code>modelo_no_supervisado.joblib</code> y <code>dss_no_supervisado.py</code>.</li>
-<li>Si te falta alguna librería, instálala ejecutando en una celda del notebook o en la terminal:</li>
-</ul>
-<div class="highlight"><pre><span></span>%pip<span class="w"> </span>install<span class="w"> </span>pymongo<span class="w"> </span>dnspython<span class="w"> </span>pandas<span class="w"> </span>scikit-learn<span class="w"> </span>joblib<span class="w"> </span>streamlit<span class="w"> </span>plotly<span class="w"> </span>seaborn
-</pre></div>
-<h3 id="2.-Apertura-de-la-terminal">2. Apertura de la terminal<a class="anchor-link" href="#2.-Apertura-de-la-terminal">¶</a></h3><ul>
-<li>Abre la terminal integrada en VS Code / Antigravity presionando <code>Ctrl + ñ</code> (o desde el menú superior: <strong>Terminal &gt; New Terminal</strong>).</li>
-<li>Ubícate en la carpeta exacta del proyecto ejecutando:</li>
-</ul>
-<div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="s2">"E:\Usuario\Desktop\Proyecto_comercio_electronico"</span>
-</pre></div>
-<h3 id="3.-Comando-de-lanzamiento">3. Comando de lanzamiento<a class="anchor-link" href="#3.-Comando-de-lanzamiento">¶</a></h3><ul>
-<li>Inicia el servidor web local de Streamlit con:</li>
-</ul>
-<div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>streamlit<span class="w"> </span>run<span class="w"> </span>dss_no_supervisado.py
-</pre></div>
-<blockquote>
-<p><strong>Nota:</strong> Si es la primera vez que ejecutas Streamlit y te solicita <code>Email:</code>, simplemente presiona la tecla <code>Enter</code> para continuar.</p>
-</blockquote>
-<h3 id="4.-Acceso-y-cierre">4. Acceso y cierre<a class="anchor-link" href="#4.-Acceso-y-cierre">¶</a></h3><ul>
-<li><strong>Acceso:</strong> El navegador se abrirá automáticamente, o puedes ingresar manualmente a: <code>http://localhost:8501</code></li>
-<li><strong>Cierre:</strong> Cuando termines de usar el DSS, vuelve a la terminal y presiona <code>Ctrl + C</code> para detener el servidor de forma segura.</li>
+<h2 id="6.-Resultados-y-Conclusiones">6. Resultados y Conclusiones<a class="anchor-link" href="#6.-Resultados-y-Conclusiones">¶</a></h2><ul>
+<li><strong>Preprocesamiento robusto:</strong> Sobre los <strong>1,500 registros</strong> de <code>ordenes</code> se construyeron cinco variables (<code>total_orden</code>, <code>tiempo_entrega_dias</code>, <code>cantidad_items</code>, <code>mes_orden</code>, <code>tiene_resena</code>) escaladas con <code>RobustScaler</code> para evitar que valores extremos distorsionaran las distancias euclidianas.</li>
+<li><strong>Segmentación K-Means (<code>k = 4</code>):</strong> Las órdenes quedaron agrupadas en cuatro clústeres operativos de <strong>291</strong>, <strong>518</strong>, <strong>403</strong> y <strong>288</strong> órdenes, diferenciados por ticket promedio, volumen de ítems y tiempos de entrega.</li>
+<li><strong>Detección de Anomalías (<code>IsolationForest</code>, <code>contamination=0.05</code>):</strong> Se identificaron <strong>1,425 órdenes normales (95.0%)</strong> y <strong>75 órdenes atípicas (5.0%)</strong> con desviaciones significativas en monto o días de entrega.</li>
+<li><strong>Proyección PCA y DSS:</strong> La reducción a 2 componentes principales permitió visualizar la separación de segmentos y anomalías; todo el pipeline quedó persistido en <code>modelo_no_supervisado.joblib</code> y articulado en el DSS de 4 pestañas (<code>dss_no_supervisado.py</code>).</li>
 </ul>
 </div>
 </div>
