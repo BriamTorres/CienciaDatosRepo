@@ -99,6 +99,7 @@ db.clientes.find({
 // Consulta 10: Paginación y Top-N básico
 // Obtén las 10 órdenes con mayor tiempo_entrega_dias, mostrando _id,
 // canal_venta, estado y tiempo_entrega_dias.
+
 db.ordenes.find(
   {},
   { _id: 1, canal_venta: 1, estado: 1, tiempo_entrega_dias: 1 }

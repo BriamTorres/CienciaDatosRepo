@@ -41,15 +41,7 @@ MESES = {
 }
 
 CANALES = ["Web", "Mobile", "Store"]
-
-METODOS_PAGO = {
-    "Tarjeta": "Tarjeta",
-    "PSE": "PSE",
-    "Efectivo": "Efectivo",
-    "TC (Tarjeta de Crédito)": "TC",
-    "pse (registro legado)": "pse",
-    "tarjeta_credito (registro legado)": "tarjeta_credito",
-}
+METODOS_PAGO = ["Tarjeta", "PSE", "Efectivo"]
 
 RECOMENDACIONES = {
     "Entregada": (
@@ -73,6 +65,7 @@ with st.sidebar:
         - **Algoritmo:** `{type(model).__name__}`
         - **Base de datos:** `ecommerce_taller.ordenes` (MongoDB Atlas)
         - **Registros entrenados:** 1,500 órdenes
+        - **Métodos de pago limpios:** Tarjeta (751), PSE (498), Efectivo (251)
         - **Clases objetivo:** {", ".join(model.classes_)}
         - **Autor:** Briam Stiven Torres
         """
@@ -96,7 +89,6 @@ col_form, col_result = st.columns([1.05, 1.15], gap="large")
 with col_form:
     st.subheader("Características de la Orden")
 
-    # Presets rápidos para facilitar pruebas
     preset = st.radio(
         "Cargar escenario rápido (opcional):",
         ["Personalizado", "Compra Web Estándar", "Alto Valor + Demora", "Compra Rápida en Tienda"],
@@ -122,12 +114,7 @@ with col_form:
 
     c1, c2 = st.columns(2)
     canal = c1.selectbox("Canal de venta", CANALES, index=CANALES.index(def_canal))
-    metodo_label = c2.selectbox(
-        "Método de pago",
-        list(METODOS_PAGO.keys()),
-        index=list(METODOS_PAGO.values()).index(def_pago),
-    )
-    metodo = METODOS_PAGO[metodo_label]
+    metodo = c2.selectbox("Método de pago", METODOS_PAGO, index=METODOS_PAGO.index(def_pago))
 
     c3, c4 = st.columns(2)
     total_orden = c3.number_input(
