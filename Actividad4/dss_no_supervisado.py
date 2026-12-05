@@ -363,8 +363,13 @@ with tab3:
             (df_anom["total_orden"].between(rango_monto[0], rango_monto[1]))
             & (df_anom["tiempo_entrega_dias"].between(rango_dias[0], rango_dias[1]))
         ]
+        df_plot_anom = df_analisis[
+            (df_analisis["total_orden"].between(rango_monto[0], rango_monto[1]))
+            & (df_analisis["tiempo_entrega_dias"].between(rango_dias[0], rango_dias[1]))
+        ]
+        st.caption(f"Mostrando **{len(df_anom_filt)}** órdenes atípicas en el rango seleccionado (de {len(df_anom)} totales).")
         fig_anom = px.scatter(
-            df_analisis, x="tiempo_entrega_dias", y="total_orden", color="Anomalia",
+            df_plot_anom, x="tiempo_entrega_dias", y="total_orden", color="Anomalia",
             color_discrete_map={"Normal": "#90A4AE", "Atípica": "#E53935"},
             hover_data=["id_orden_ref", "cantidad_items", "Segmento"],
             title="Distribución Monto vs. Días de Entrega (Anomalías en Rojo)", height=420,
